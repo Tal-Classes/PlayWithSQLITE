@@ -17,6 +17,7 @@ public static class Constants
     // 3. הפעלת מטמון משותף לגישה מרובת-תהליכונים בטוחה (SharedCache)
 
     // 💡 שלב 2 - הנתיב המלא לקובץ במכשיר:
-    // הגדירו מאפיין סטטי DatabasePath שמחבר בצורה חוצת-פלטפורמות (Path.Combine)
+    // החליפו את string.Empty בחיבור חוצה-פלטפורמות (Path.Combine)
     // בין תיקיית הנתונים המבודדת של האפליקציה ב-MAUI (איזו תכונה ב-FileSystem מספקת זאת?) לבין DatabaseFilename.
+    public static string DatabasePath => string.Empty;
 }

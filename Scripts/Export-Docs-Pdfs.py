@@ -10,6 +10,7 @@ placing the master assignment inside the Assignment subdirectory.
 import os
 import sys
 import re
+import html
 import base64
 import shutil
 from pathlib import Path
@@ -307,7 +308,7 @@ def build_html_document(title: str, body_html: str, subtitle: str = "") -> str:
       width: 100%;
       border-collapse: collapse;
       margin: 12px 0;
-      font-size: 8.5pt;
+      font-size: 8.1pt;
       direction: rtl;
       table-layout: auto;
       page-break-inside: auto;
@@ -325,17 +326,36 @@ def build_html_document(title: str, body_html: str, subtitle: str = "") -> str:
 
     th, td {{
       border: 1px solid var(--border);
-      padding: 6px 8px;
+      padding: 5px 6px;
       text-align: right;
       vertical-align: top;
-      overflow-wrap: anywhere;
-      word-break: break-word;
+      overflow-wrap: normal;
+      word-break: normal;
+      hyphens: none;
     }}
 
     th {{
       background: #f1f5f9;
       font-weight: 700;
       color: #1e293b;
+      font-size: 8.1pt;
+    }}
+
+    table code {{
+      font-size: 7.6pt;
+      padding: 1px 4px;
+    }}
+
+    table code.code-nowrap {{
+      white-space: nowrap;
+      display: inline-block;
+    }}
+
+    table code.code-wrap {{
+      font-size: 7.3pt;
+      white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
     }}
 
     tr:nth-child(even) {{
@@ -447,6 +467,21 @@ def build_html_document(title: str, body_html: str, subtitle: str = "") -> str:
 </html>"""
 
 
+def protect_table_identifiers(html_text: str) -> str:
+    """Prevents table names, property names, attributes, and method identifiers inside HTML tables from wrapping or breaking mid-word."""
+    def style_code(m):
+        inner = m.group(1)
+        plain = html.unescape(re.sub(r'<[^>]+>', '', inner)).strip()
+        if " " not in plain and len(plain) <= 32:
+            return f'<code class="code-nowrap">{inner}</code>'
+        return f'<code class="code-wrap">{inner}</code>'
+
+    def process_table(tm):
+        return re.sub(r'<code>(.*?)</code>', style_code, tm.group(0), flags=re.DOTALL)
+
+    return re.sub(r'<table>.*?</table>', process_table, html_text, flags=re.DOTALL)
+
+
 def encode_relative_pdf_links(html_text: str) -> str:
     """Rewrites relative .pdf hrefs into a sentinel URL so Chromium does not convert them into machine-specific file:/// paths."""
     def replace_href(match):
@@ -523,6 +558,7 @@ def convert_markdown_to_pdf(page, md_file: Path, output_pdf: Path, learning_dir:
     html_body = md.render(md_text)
     html_body = transform_callouts(html_body)
     html_body = embed_images(html_body, md_file.parent, learning_dir)
+    html_body = protect_table_identifiers(html_body)
     html_body = encode_relative_pdf_links(html_body)
 
     full_html = build_html_document(title=title, body_html=html_body)

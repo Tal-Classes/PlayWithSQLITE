@@ -32,8 +32,7 @@ public class DatabaseService : IDatabaseService
 
     public DatabaseService()
     {
-        // 💡 שלב 2: לאחר שתשלימו את מחלקת Constants, החליפו את השורה הזו כך שתשתמש ב-Constants.DatabasePath!
-        _dbPath = Path.Combine(FileSystem.AppDataDirectory, "SchoolLms.db3");
+        _dbPath = Constants.DatabasePath;
     }
 
     // בנאי נוסף להזרקת נתיב מותאם — משמש את בדיקות היחידה (xUnit v3) לעבודה מול קובץ זמני מבודד

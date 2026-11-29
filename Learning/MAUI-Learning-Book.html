@@ -289,7 +289,7 @@
       width: 100%;
       border-collapse: collapse;
       margin: 14px 0;
-      font-size: 8.5pt;
+      font-size: 8.1pt;
       break-inside: auto;
       page-break-inside: auto;
     }
@@ -304,19 +304,20 @@
     }
 
     th, td {
-      padding: 6px 7px;
+      padding: 5px 6px;
       border: 1px solid var(--border);
       text-align: right;
       vertical-align: top;
-      word-break: break-word;
-      overflow-wrap: anywhere;
+      word-break: normal;
+      overflow-wrap: normal;
+      hyphens: none;
     }
 
     th {
       background: #f1f5f9;
       font-weight: 700;
       color: #0f172a;
-      font-size: 8.5pt;
+      font-size: 8.1pt;
       white-space: normal;
     }
 
@@ -326,9 +327,19 @@
 
     table code {
       font-size: 7.5pt;
-      padding: 1px 3px;
-      word-break: break-word;
+      padding: 1px 4px;
+    }
+
+    table code.code-nowrap {
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    table code.code-wrap {
+      font-size: 7.2pt;
       white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
     }
 
     /* Callouts / Alerts */
@@ -736,55 +747,55 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 <thead>
 <tr>
 <th style="text-align:left">רכיב בפרויקט</th>
-<th style="text-align:left">מצב ב-<code>main</code> (נקודת הפתיחה)</th>
+<th style="text-align:left">מצב ב-<code class="code-nowrap">main</code> (נקודת הפתיחה)</th>
 <th style="text-align:left">תפקיד התלמיד</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>מסכי ה-UI (<code>Views/*.xaml</code>)</strong></td>
+<td style="text-align:left"><strong>מסכי ה-UI (<code class="code-nowrap">Views/*.xaml</code>)</strong></td>
 <td style="text-align:left">✅ מוכנים ומעוצבים עם Bindings</td>
-<td style="text-align:left">להבין כיצד ה-XAML נקשר ל-Properties ול-<code>ICommand</code></td>
+<td style="text-align:left">להבין כיצד ה-XAML נקשר ל-Properties ול-<code class="code-nowrap">ICommand</code></td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>תשתית ה-ViewModels</strong></td>
-<td style="text-align:left">✅ שדות ו-<code>ObservableCollection</code> מוכנים</td>
-<td style="text-align:left"><strong>שלב 5:</strong> ליצור את הפקודות (<code>ICommand</code>) ולהפעיל את המסד</td>
+<td style="text-align:left">✅ שדות ו-<code class="code-nowrap">ObservableCollection</code> מוכנים</td>
+<td style="text-align:left"><strong>שלב 5:</strong> ליצור את הפקודות (<code class="code-nowrap">ICommand</code>) ולהפעיל את המסד</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>החוזה (<code>IDatabaseService.cs</code>) ו-DTOs</strong></td>
+<td style="text-align:left"><strong>החוזה (<code class="code-nowrap">IDatabaseService.cs</code>) ו-DTOs</strong></td>
 <td style="text-align:left">✅ מוכנים ומתועדים</td>
 <td style="text-align:left"><strong>שלב 2:</strong> להבין את החוזה ומבנה ה-CRUD</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>חבילות NuGet ב-<code>.csproj</code></strong></td>
+<td style="text-align:left"><strong>חבילות NuGet ב-<code class="code-nowrap">.csproj</code></strong></td>
 <td style="text-align:left">⬜ טרם הותקנו</td>
 <td style="text-align:left"><strong>שלב 1:</strong> התקנה ויזואלית (גרסאות Stable בלבד)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>4 המודלים (<code>Models/*.cs</code>)</strong></td>
+<td style="text-align:left"><strong>4 המודלים (<code class="code-nowrap">Models/*.cs</code>)</strong></td>
 <td style="text-align:left">⬜ מחלקות C# רגילות (POCOs)</td>
-<td style="text-align:left"><strong>שלב 1:</strong> להבין ERD, קשרים ו-<code>CascadeOperation</code> ולהוסיף דקורציות</td>
+<td style="text-align:left"><strong>שלב 1:</strong> להבין ERD, קשרים ו-<code class="code-nowrap">CascadeOperation</code> ולהוסיף דקורציות</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>מחלקת <code>Constants.cs</code></strong></td>
+<td style="text-align:left"><strong>מחלקת <code class="code-nowrap">Constants.cs</code></strong></td>
 <td style="text-align:left">⬜ שלד עם שאלות מנחות</td>
-<td style="text-align:left"><strong>שלב 2:</strong> להגדיר שם קובץ, הרשאות (<code>Flags</code>) ונתיב</td>
+<td style="text-align:left"><strong>שלב 2:</strong> להגדיר שם קובץ, הרשאות (<code class="code-nowrap">Flags</code>) ונתיב</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>שירות המסד (<code>DatabaseService.cs</code>)</strong></td>
+<td style="text-align:left"><strong>שירות המסד (<code class="code-nowrap">DatabaseService.cs</code>)</strong></td>
 <td style="text-align:left">⬜ שלד עם שאלות מנחות</td>
 <td style="text-align:left"><strong>שלבים 2–4:</strong> אתחול פנימי אוטומטי, CRUD, קשרים ושאילתות SQL</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>ה-DI Container (<code>MauiProgram.cs</code>)</strong></td>
+<td style="text-align:left"><strong>ה-DI Container (<code class="code-nowrap">MauiProgram.cs</code>)</strong></td>
 <td style="text-align:left">⬜ חסר רישום שירות המסד</td>
-<td style="text-align:left"><strong>שלב 5:</strong> לרשום <code>IDatabaseService</code> מול <code>DatabaseService</code></td>
+<td style="text-align:left"><strong>שלב 5:</strong> לרשום <code class="code-nowrap">IDatabaseService</code> מול <code class="code-nowrap">DatabaseService</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>בדיקות יחידה (<code>PlayWithSQLITE.Tests</code>)</strong></td>
-<td style="text-align:left">✅ מוגדרות ב-<strong>xUnit v3</strong> (עם <code>Skip</code>)</td>
-<td style="text-align:left"><strong>שלבים 2–6:</strong> להסיר <code>Skip</code> בהדרגה ולהריץ בדיקות</td>
+<td style="text-align:left"><strong>בדיקות יחידה (<code class="code-nowrap">PlayWithSQLITE.Tests</code>)</strong></td>
+<td style="text-align:left">✅ מוגדרות ב-<strong>xUnit v3</strong> (עם <code class="code-nowrap">Skip</code>)</td>
+<td style="text-align:left"><strong>שלבים 2–6:</strong> להסיר <code class="code-nowrap">Skip</code> בהדרגה ולהריץ בדיקות</td>
 </tr>
 </tbody>
 </table>
@@ -815,7 +826,7 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <tr>
 <th style="text-align:center">שלב</th>
 <th style="text-align:left">נושא</th>
-<th style="text-align:left">מדריך PDF (בתיקיית <code>Docs</code>)</th>
+<th style="text-align:left">מדריך PDF (בתיקיית <code class="code-nowrap">Docs</code>)</th>
 <th style="text-align:left">תוצר נדרש בסיום השלב</th>
 </tr>
 </thead>
@@ -824,43 +835,43 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <td style="text-align:center"><strong>0ב</strong></td>
 <td style="text-align:left">הכרת בדיקות יחידה</td>
 <td style="text-align:left"><a href="#guide-00b-How-To-Run-Tests">00b-How-To-Run-Tests.pdf</a></td>
-<td style="text-align:left">הבנת מבנה <code>xUnit v3</code>, הסרת <code>Skip</code>, הרצה וניתוח תוצאות.</td>
+<td style="text-align:left">הבנת מבנה <code class="code-wrap">xUnit v3</code>, הסרת <code class="code-nowrap">Skip</code>, הרצה וניתוח תוצאות.</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>1</strong></td>
 <td style="text-align:left">NuGets, ERD ומודלים</td>
 <td style="text-align:left"><a href="#guide-01-Nuget-Packages-And-Models">01-Nuget-Packages-And-Models.pdf</a></td>
-<td style="text-align:left">התקנה ויזואלית (VS / Rider, גרסת Stable), הבנת <a href="https://rel-pdf.local/?p=..%2FDocs%2FDatabase-ERD.pdf">תרשים ERD</a>, <code>CascadeOperation</code>, וקישוט 4 המודלים.</td>
+<td style="text-align:left">התקנה ויזואלית (VS / Rider, גרסת Stable), הבנת <a href="https://rel-pdf.local/?p=..%2FDocs%2FDatabase-ERD.pdf">תרשים ERD</a>, <code class="code-nowrap">CascadeOperation</code>, וקישוט 4 המודלים.</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>2</strong></td>
-<td style="text-align:left"><code>Constants</code>, ממשק ו-CRUD</td>
+<td style="text-align:left"><code class="code-nowrap">Constants</code>, ממשק ו-CRUD</td>
 <td style="text-align:left"><a href="#guide-02-Database-Connection-And-Basic-CRUD">02-Database-Connection-And-Basic-CRUD.pdf</a></td>
-<td style="text-align:left">בניית <code>Constants.cs</code>, הבנת <code>IDatabaseService</code>, אתחול פנימי אוטומטי (<code>InitDBAsync</code>), ו-CRUD בסיסי.</td>
+<td style="text-align:left">בניית <code class="code-nowrap">Constants.cs</code>, הבנת <code class="code-nowrap">IDatabaseService</code>, אתחול פנימי אוטומטי (<code class="code-nowrap">InitDBAsync</code>), ו-CRUD בסיסי.</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>3</strong></td>
 <td style="text-align:left">קשרי גומלין בשירות</td>
 <td style="text-align:left"><a href="#guide-03-Table-Relationships">03-Table-Relationships.pdf</a></td>
-<td style="text-align:left"><code>GetWithChildrenAsync</code>, <code>GetAllWithChildrenAsync</code>, ניהול <code>Enrollment</code> ומניעת רשומות יתומות.</td>
+<td style="text-align:left"><code class="code-nowrap">GetWithChildrenAsync</code>, <code class="code-nowrap">GetAllWithChildrenAsync</code>, ניהול <code class="code-nowrap">Enrollment</code> ומניעת רשומות יתומות.</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>4</strong></td>
 <td style="text-align:left">שאילתות SQL ודפדוף</td>
 <td style="text-align:left"><a href="#guide-04-Advanced-Queries-Aggregations">04-Advanced-Queries-Aggregations.pdf</a></td>
-<td style="text-align:left">פירוק <code>INNER/LEFT JOIN</code>, <code>GROUP BY</code>, <code>COUNT</code>/<code>AVG</code>/<code>MAX</code>/<code>MIN</code>/<code>SUM</code>, ודפדוף <code>Skip</code>/<code>Take</code>.</td>
+<td style="text-align:left">פירוק <code class="code-wrap">INNER/LEFT JOIN</code>, <code class="code-wrap">GROUP BY</code>, <code class="code-nowrap">COUNT</code>/<code class="code-nowrap">AVG</code>/<code class="code-nowrap">MAX</code>/<code class="code-nowrap">MIN</code>/<code class="code-nowrap">SUM</code>, ודפדוף <code class="code-nowrap">Skip</code>/<code class="code-nowrap">Take</code>.</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>5</strong></td>
 <td style="text-align:left">DI ופקודות ב-ViewModels</td>
 <td style="text-align:left"><a href="#guide-05-DI-And-ViewModel-Commands">05-DI-And-ViewModel-Commands.pdf</a></td>
-<td style="text-align:left">רישום <code>IDatabaseService</code> ב-<code>MauiProgram.cs</code> ויצירת <code>ICommand</code> + Pagination בכל 4 ה-ViewModels.</td>
+<td style="text-align:left">רישום <code class="code-nowrap">IDatabaseService</code> ב-<code class="code-nowrap">MauiProgram.cs</code> ויצירת <code class="code-nowrap">ICommand</code> + Pagination בכל 4 ה-ViewModels.</td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>6</strong></td>
 <td style="text-align:left">אימות ובדיקות מלאות</td>
 <td style="text-align:left"><a href="#guide-06-Testing-And-Verification">06-Testing-And-Verification.pdf</a></td>
-<td style="text-align:left">הרצת כל בדיקות <code>xUnit v3</code>, בניית הפרויקט ובדיקה חיה על האמולטור.</td>
+<td style="text-align:left">הרצת כל בדיקות <code class="code-wrap">xUnit v3</code>, בניית הפרויקט ובדיקה חיה על האמולטור.</td>
 </tr>
 </tbody>
 </table>
@@ -942,32 +953,32 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>Assert.NotNull(x)</code></td>
-<td style="text-align:left">ש-<code>x</code> אינו <code>null</code></td>
-<td style="text-align:left">אם המתודה החזירה <code>null</code></td>
+<td style="text-align:left"><code class="code-nowrap">Assert.NotNull(x)</code></td>
+<td style="text-align:left">ש-<code class="code-nowrap">x</code> אינו <code class="code-nowrap">null</code></td>
+<td style="text-align:left">אם המתודה החזירה <code class="code-nowrap">null</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Assert.NotEmpty(list)</code></td>
+<td style="text-align:left"><code class="code-nowrap">Assert.NotEmpty(list)</code></td>
 <td style="text-align:left">שהרשימה מכילה לפחות פריט אחד</td>
-<td style="text-align:left">אם הרשימה ריקה (<code>Count == 0</code>)</td>
+<td style="text-align:left">אם הרשימה ריקה (<code class="code-wrap">Count == 0</code>)</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Assert.Equal(expected, actual)</code></td>
+<td style="text-align:left"><code class="code-wrap">Assert.Equal(expected, actual)</code></td>
 <td style="text-align:left">שהערך שקיבלנו שווה בדיוק לערך הצפוי</td>
 <td style="text-align:left">אם המספרים/מחרוזות שונים</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Assert.NotEqual(a, b)</code></td>
+<td style="text-align:left"><code class="code-wrap">Assert.NotEqual(a, b)</code></td>
 <td style="text-align:left">ששני ערכים שונים זה מזה (למשל עמוד 1 מול עמוד 2)</td>
 <td style="text-align:left">אם חזרו אותם פריטים</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Assert.True(condition)</code></td>
-<td style="text-align:left">שתנאי בוליאני מתקיים (<code>totalCredits &gt; 0</code>)</td>
-<td style="text-align:left">אם התנאי הוא <code>false</code></td>
+<td style="text-align:left"><code class="code-nowrap">Assert.True(condition)</code></td>
+<td style="text-align:left">שתנאי בוליאני מתקיים (<code class="code-wrap">totalCredits &gt; 0</code>)</td>
+<td style="text-align:left">אם התנאי הוא <code class="code-nowrap">false</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Assert.Contains(list, x =&gt; ...)</code></td>
+<td style="text-align:left"><code class="code-wrap">Assert.Contains(list, x =&gt; ...)</code></td>
 <td style="text-align:left">שקיים ברשימה לפחות פריט המקיים תנאי</td>
 <td style="text-align:left">אם אף פריט לא עמד בתנאי</td>
 </tr>
@@ -994,21 +1005,21 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <thead>
 <tr>
 <th style="text-align:center">שלב שסיימתם</th>
-<th style="text-align:left">אילו בדיקות להפעיל (להסיר <code>Skip</code>)?</th>
+<th style="text-align:left">אילו בדיקות להפעיל (להסיר <code class="code-nowrap">Skip</code>)?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:center"><strong>שלב 2</strong></td>
-<td style="text-align:left"><code>GetTeachersAsync_ReturnsSeededTeachers</code></td>
+<td style="text-align:left"><code class="code-wrap">GetTeachersAsync_ReturnsSeededTeachers</code></td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>שלב 3</strong></td>
-<td style="text-align:left"><code>GetCoursesAsync_WithRelations_LoadsTeacherDetails</code>, <code>EnrollStudentAsync_CreatesNewEnrollment</code></td>
+<td style="text-align:left"><code class="code-wrap">GetCoursesAsync_WithRelations_LoadsTeacherDetails</code>, <code class="code-wrap">EnrollStudentAsync_CreatesNewEnrollment</code></td>
 </tr>
 <tr>
 <td style="text-align:center"><strong>שלב 4</strong></td>
-<td style="text-align:left"><code>Pagination_SkipAndTake_ReturnsCorrectSlices</code>, <code>GetCourseGradeSummariesAsync_PerformsJoinAndGroupBy</code>, <code>GetStudentTranscriptAsync_ReturnsMultiTableJoinedItems</code>, <code>GetTotalCreditsForStudentAsync_CalculatesSumOfCredits</code>, <code>GetStudentDistributionByGradeLevelAsync_GroupsAndCountsStudents</code></td>
+<td style="text-align:left"><code class="code-wrap">Pagination_SkipAndTake_ReturnsCorrectSlices</code>, <code class="code-wrap">GetCourseGradeSummariesAsync_PerformsJoinAndGroupBy</code>, <code class="code-wrap">GetStudentTranscriptAsync_ReturnsMultiTableJoinedItems</code>, <code class="code-wrap">GetTotalCreditsForStudentAsync_CalculatesSumOfCredits</code>, <code class="code-wrap">GetStudentDistributionByGradeLevelAsync_GroupsAndCountsStudents</code></td>
 </tr>
 </tbody>
 </table>
@@ -1045,17 +1056,17 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 </thead>
 <tbody>
 <tr>
-<td style="text-align:center">✅ <strong>ירוק (<code>Passed</code> / <code>succeeded</code>)</strong></td>
+<td style="text-align:center">✅ <strong>ירוק (<code class="code-nowrap">Passed</code> / <code class="code-nowrap">succeeded</code>)</strong></td>
 <td style="text-align:left">הבדיקה עברה בהצלחה! הקוד שלכם החזיר בדיוק את מה שנדרש.</td>
 <td style="text-align:left">כל הכבוד — אפשר להמשיך למתודה או לשלב הבא!</td>
 </tr>
 <tr>
-<td style="text-align:center">⏭️ <strong>צהוב / כחול (<code>Skipped</code>)</strong></td>
-<td style="text-align:left">הבדיקה עדיין כוללת <code>Skip = &quot;...&quot;</code> ולא רצה.</td>
+<td style="text-align:center">⏭️ <strong>צהוב / כחול (<code class="code-nowrap">Skipped</code>)</strong></td>
+<td style="text-align:left">הבדיקה עדיין כוללת <code class="code-wrap">Skip = &quot;...&quot;</code> ולא רצה.</td>
 <td style="text-align:left">תקין עבור שלבים שטרם הגעתם אליהם.</td>
 </tr>
 <tr>
-<td style="text-align:center">❌ <strong>אדום (<code>Failed</code>)</strong></td>
+<td style="text-align:center">❌ <strong>אדום (<code class="code-nowrap">Failed</code>)</strong></td>
 <td style="text-align:left">נמצאה תקלה בקוד או שהתוצאה לא תואמת לציפייה.</td>
 <td style="text-align:left"><strong>אל תיבהלו!</strong> לחצו על הבדיקה האדומה וקראו שני שדות חשובים:</td>
 </tr>
@@ -1104,16 +1115,16 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>Test1</code></td>
-<td style="text-align:left"><code>SaveTeacherAsync_NewTeacher_PersistsAndCanBeFetchedById</code></td>
+<td style="text-align:left"><code class="code-nowrap">Test1</code></td>
+<td style="text-align:left"><code class="code-wrap">SaveTeacherAsync_NewTeacher_PersistsAndCanBeFetchedById</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>CheckGrade</code></td>
-<td style="text-align:left"><code>UpdateEnrollmentGradeAsync_ExistingEnrollment_UpdatesGrade</code></td>
+<td style="text-align:left"><code class="code-nowrap">CheckGrade</code></td>
+<td style="text-align:left"><code class="code-wrap">UpdateEnrollmentGradeAsync_ExistingEnrollment_UpdatesGrade</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>DeleteTest</code></td>
-<td style="text-align:left"><code>DeleteStudentAsync_ExistingStudent_RemovesStudentAndEnrollments</code></td>
+<td style="text-align:left"><code class="code-nowrap">DeleteTest</code></td>
+<td style="text-align:left"><code class="code-wrap">DeleteStudentAsync_ExistingStudent_RemovesStudentAndEnrollments</code></td>
 </tr>
 </tbody>
 </table>
@@ -1295,15 +1306,15 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <tbody>
 <tr>
 <td style="text-align:left"><strong>צד ה-1 (הורה)</strong></td>
-<td style="text-align:left"><code>Teacher</code></td>
-<td style="text-align:left">רשימת הילדים <code>List&lt;Course&gt; Courses</code> עם <strong><code>[OneToMany]</code></strong></td>
-<td style="text-align:left">בטבלת <code>Teachers</code> אין עמודת <code>CourseId</code> — אי אפשר לשמור רשימת מזהים בתא אחד בטבלה!</td>
+<td style="text-align:left"><code class="code-nowrap">Teacher</code></td>
+<td style="text-align:left">רשימת הילדים <code class="code-wrap">List&lt;Course&gt; Courses</code> עם <strong><code class="code-nowrap">[OneToMany]</code></strong></td>
+<td style="text-align:left">בטבלת <code class="code-nowrap">Teachers</code> אין עמודת <code class="code-nowrap">CourseId</code> — אי אפשר לשמור רשימת מזהים בתא אחד בטבלה!</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>צד ה-N (ילד)</strong></td>
-<td style="text-align:left"><code>Course</code></td>
-<td style="text-align:left">1. מפתח זר: <code>int TeacherId</code> עם <strong><code>[ForeignKey(typeof(Teacher))]</code></strong><br/>2. מאפיין ניווט: <code>Teacher? Teacher</code> עם <strong><code>[ManyToOne]</code></strong></td>
-<td style="text-align:left"><strong>כלל ברזל:</strong> המפתח הזר (<code>FK</code>) יושב <strong>תמיד</strong> בצד ה-<strong>N</strong>! כל שורת קורס מצביעה למורה אחד.</td>
+<td style="text-align:left"><code class="code-nowrap">Course</code></td>
+<td style="text-align:left">1. מפתח זר: <code class="code-wrap">int TeacherId</code> עם <strong><code class="code-nowrap">[ForeignKey(typeof(Teacher))]</code></strong><br/>2. מאפיין ניווט: <code class="code-wrap">Teacher? Teacher</code> עם <strong><code class="code-nowrap">[ManyToOne]</code></strong></td>
+<td style="text-align:left"><strong>כלל ברזל:</strong> המפתח הזר (<code class="code-nowrap">FK</code>) יושב <strong>תמיד</strong> בצד ה-<strong>N</strong>! כל שורת קורס מצביעה למורה אחד.</td>
 </tr>
 </tbody>
 </table>
@@ -1320,14 +1331,14 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <tbody>
 <tr>
 <td style="text-align:left"><strong>טבלת הגישור (צד N לשניהם)</strong></td>
-<td style="text-align:left"><code>Enrollment</code></td>
-<td style="text-align:left">שני מפתחות זרים: <code>StudentId</code> (<code>[ForeignKey(typeof(Student))]</code>) ו-<code>CourseId</code> (<code>[ForeignKey(typeof(Course))]</code>) + שני מאפייני ניווט <strong><code>[ManyToOne]</code></strong> (<code>Student?</code>, <code>Course?</code>)</td>
-<td style="text-align:left">שוברת קשר <code>M:N</code> לשני קשרי <code>1:N</code>, ושומרת מידע ייחודי לרישום (<code>Grade</code>, <code>EnrollmentDate</code>, <code>IsPaid</code>).</td>
+<td style="text-align:left"><code class="code-nowrap">Enrollment</code></td>
+<td style="text-align:left">שני מפתחות זרים: <code class="code-nowrap">StudentId</code> (<code class="code-nowrap">[ForeignKey(typeof(Student))]</code>) ו-<code class="code-nowrap">CourseId</code> (<code class="code-nowrap">[ForeignKey(typeof(Course))]</code>) + שני מאפייני ניווט <strong><code class="code-nowrap">[ManyToOne]</code></strong> (<code class="code-nowrap">Student?</code>, <code class="code-nowrap">Course?</code>)</td>
+<td style="text-align:left">שוברת קשר <code class="code-nowrap">M:N</code> לשני קשרי <code class="code-nowrap">1:N</code>, ושומרת מידע ייחודי לרישום (<code class="code-nowrap">Grade</code>, <code class="code-nowrap">EnrollmentDate</code>, <code class="code-nowrap">IsPaid</code>).</td>
 </tr>
 <tr>
 <td style="text-align:left"><strong>שני הצדדים של ה-M:N</strong></td>
-<td style="text-align:left"><code>Student</code> ו-<code>Course</code></td>
-<td style="text-align:left"><code>List&lt;Course&gt; Courses</code> ו-<code>List&lt;Student&gt; Students</code> עם <strong><code>[ManyToMany(typeof(Enrollment))]</code></strong></td>
+<td style="text-align:left"><code class="code-nowrap">Student</code> ו-<code class="code-nowrap">Course</code></td>
+<td style="text-align:left"><code class="code-wrap">List&lt;Course&gt; Courses</code> ו-<code class="code-wrap">List&lt;Student&gt; Students</code> עם <strong><code class="code-nowrap">[ManyToMany(typeof(Enrollment))]</code></strong></td>
 <td style="text-align:left">מאפשרים ניווט ישיר מהתלמיד לקורסיו ומהקורס לתלמידיו דרך טבלת הגישור.</td>
 </tr>
 </tbody>
@@ -1338,36 +1349,36 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:left">ערך (<code>CascadeOperation</code>)</th>
+<th style="text-align:left">ערך (<code class="code-nowrap">CascadeOperation</code>)</th>
 <th style="text-align:left">מה הוא עושה בפועל?</th>
 <th style="text-align:left">מתי משתמשים בו?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>None</code></strong> <em>(ברירת מחדל)</em></td>
+<td style="text-align:left"><strong><code class="code-nowrap">None</code></strong> <em>(ברירת מחדל)</em></td>
 <td style="text-align:left">שום פעולה לא מתגלגלת אוטומטית.</td>
 <td style="text-align:left">כשרוצים שליטה ידנית מלאה.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>CascadeRead</code></strong></td>
-<td style="text-align:left">בקריאה עם <code>GetWithChildrenAsync</code> הילדים נטענים אוטומטית מהמסד.</td>
+<td style="text-align:left"><strong><code class="code-nowrap">CascadeRead</code></strong></td>
+<td style="text-align:left">בקריאה עם <code class="code-nowrap">GetWithChildrenAsync</code> הילדים נטענים אוטומטית מהמסד.</td>
 <td style="text-align:left">כשרוצים לקבל את הילדים יחד עם ההורה.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>CascadeInsert</code></strong></td>
-<td style="text-align:left">בשמירה עם <code>InsertWithChildrenAsync</code> גם ילדים חדשים נשמרים אוטומטית.</td>
+<td style="text-align:left"><strong><code class="code-nowrap">CascadeInsert</code></strong></td>
+<td style="text-align:left">בשמירה עם <code class="code-nowrap">InsertWithChildrenAsync</code> גם ילדים חדשים נשמרים אוטומטית.</td>
 <td style="text-align:left">כשיוצרים הורה וילדים יחד בזיכרון.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>CascadeDelete</code></strong></td>
+<td style="text-align:left"><strong><code class="code-nowrap">CascadeDelete</code></strong></td>
 <td style="text-align:left">במחיקה רקורסיבית, גם הילדים נמחקים אוטומטית (מניעת רשומות יתומות).</td>
 <td style="text-align:left"><strong>רק</strong> כשהילדים לא יכולים להתקיים ללא ההורה!</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>All</code></strong></td>
-<td style="text-align:left">שילוב של <code>CascadeRead | CascadeInsert | CascadeDelete</code>.</td>
-<td style="text-align:left">מתאים לקשר בעלות <code>1:N</code> (כמו <code>Teacher.Courses</code>).</td>
+<td style="text-align:left"><strong><code class="code-nowrap">All</code></strong></td>
+<td style="text-align:left">שילוב של <code class="code-wrap">CascadeRead | CascadeInsert | CascadeDelete</code>.</td>
+<td style="text-align:left">מתאים לקשר בעלות <code class="code-nowrap">1:N</code> (כמו <code class="code-nowrap">Teacher.Courses</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -1381,60 +1392,60 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <thead>
 <tr>
 <th style="text-align:left">דקורציה</th>
-<th style="text-align:left">מרחב שמות (<code>using</code>)</th>
+<th style="text-align:left">מרחב שמות (<code class="code-nowrap">using</code>)</th>
 <th style="text-align:left">תפקיד ומשמעות</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>[Table(&quot;Name&quot;)]</code></td>
-<td style="text-align:left"><code>SQLite</code></td>
+<td style="text-align:left"><code class="code-nowrap">[Table(&quot;Name&quot;)]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLite</code></td>
 <td style="text-align:left">קובעת את שם הטבלה במסד הנתונים.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[PrimaryKey, AutoIncrement]</code></td>
-<td style="text-align:left"><code>SQLite</code></td>
-<td style="text-align:left">מפתח ראשי ייחודי עם מספור אוטומטי (<code>1, 2, 3...</code>).</td>
+<td style="text-align:left"><code class="code-wrap">[PrimaryKey, AutoIncrement]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLite</code></td>
+<td style="text-align:left">מפתח ראשי ייחודי עם מספור אוטומטי (<code class="code-wrap">1, 2, 3...</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[NotNull]</code></td>
-<td style="text-align:left"><code>SQLite</code></td>
-<td style="text-align:left">אוסרת ערך <code>NULL</code> (שדה חובה).</td>
+<td style="text-align:left"><code class="code-nowrap">[NotNull]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLite</code></td>
+<td style="text-align:left">אוסרת ערך <code class="code-nowrap">NULL</code> (שדה חובה).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[Unique]</code></td>
-<td style="text-align:left"><code>SQLite</code></td>
-<td style="text-align:left">אוסרת כפילות ערכים בעמודה (למשל <code>Email</code> או <code>CardNumber</code>).</td>
+<td style="text-align:left"><code class="code-nowrap">[Unique]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLite</code></td>
+<td style="text-align:left">אוסרת כפילות ערכים בעמודה (למשל <code class="code-nowrap">Email</code> או <code class="code-nowrap">CardNumber</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[MaxLength(N)]</code></td>
-<td style="text-align:left"><code>SQLite</code></td>
+<td style="text-align:left"><code class="code-nowrap">[MaxLength(N)]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLite</code></td>
 <td style="text-align:left">מגבילה את אורך הטקסט המרבי.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[Ignore]</code></td>
-<td style="text-align:left"><code>SQLite</code></td>
+<td style="text-align:left"><code class="code-nowrap">[Ignore]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLite</code></td>
 <td style="text-align:left">מורה ל-SQLite <strong>לא</strong> ליצור עמודה עבור מאפיין מחושב (ל-UI בלבד).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[ForeignKey(typeof(T))]</code></td>
-<td style="text-align:left"><code>SQLiteNetExtensions.Attributes</code></td>
-<td style="text-align:left">מסמנת עמודה כמפתח זר המצביע לטבלה של <code>T</code>.</td>
+<td style="text-align:left"><code class="code-nowrap">[ForeignKey(typeof(T))]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLiteNetExtensions.Attributes</code></td>
+<td style="text-align:left">מסמנת עמודה כמפתח זר המצביע לטבלה של <code class="code-nowrap">T</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[OneToMany(CascadeOperations = ...)]</code></td>
-<td style="text-align:left"><code>SQLiteNetExtensions.Attributes</code></td>
-<td style="text-align:left">מונחת על <code>List&lt;Child&gt;</code> בצד ה-<strong>1</strong>.</td>
+<td style="text-align:left"><code class="code-wrap">[OneToMany(CascadeOperations = ...)]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLiteNetExtensions.Attributes</code></td>
+<td style="text-align:left">מונחת על <code class="code-nowrap">List&lt;Child&gt;</code> בצד ה-<strong>1</strong>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[ManyToOne]</code></td>
-<td style="text-align:left"><code>SQLiteNetExtensions.Attributes</code></td>
+<td style="text-align:left"><code class="code-nowrap">[ManyToOne]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLiteNetExtensions.Attributes</code></td>
 <td style="text-align:left">מונחת על ישות ההורה בצד ה-<strong>N</strong>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>[ManyToMany(typeof(Junction), CascadeOperations = ...)]</code></td>
-<td style="text-align:left"><code>SQLiteNetExtensions.Attributes</code></td>
-<td style="text-align:left">מונחת על הרשימות בשני הצדדים של קשר <code>M:N</code>.</td>
+<td style="text-align:left"><code class="code-wrap">[ManyToMany(typeof(Junction), CascadeOperations = ...)]</code></td>
+<td style="text-align:left"><code class="code-nowrap">SQLiteNetExtensions.Attributes</code></td>
+<td style="text-align:left">מונחת על הרשימות בשני הצדדים של קשר <code class="code-nowrap">M:N</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -1452,119 +1463,119 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <thead>
 <tr>
 <th style="text-align:left">מחלקה / תכונה</th>
-<th style="text-align:left">הדקורציה (<code>Decoration</code>)</th>
+<th style="text-align:left">הדקורציה (<code class="code-nowrap">Decoration</code>)</th>
 <th style="text-align:left">הסבר — למה בחרנו דווקא בזו?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>class Author</code></strong></td>
-<td style="text-align:left"><code>[Table(&quot;Authors&quot;)]</code></td>
-<td style="text-align:left">קובעת את שם הטבלה במסד הנתונים (<code>Authors</code>).</td>
+<td style="text-align:left"><strong><code class="code-wrap">class Author</code></strong></td>
+<td style="text-align:left"><code class="code-nowrap">[Table(&quot;Authors&quot;)]</code></td>
+<td style="text-align:left">קובעת את שם הטבלה במסד הנתונים (<code class="code-nowrap">Authors</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Author.Id</code></td>
-<td style="text-align:left"><code>[PrimaryKey, AutoIncrement]</code></td>
-<td style="text-align:left">מפתח ראשי חד-ערכי שממוספר אוטומטית (<code>1, 2, 3...</code>).</td>
+<td style="text-align:left"><code class="code-nowrap">Author.Id</code></td>
+<td style="text-align:left"><code class="code-wrap">[PrimaryKey, AutoIncrement]</code></td>
+<td style="text-align:left">מפתח ראשי חד-ערכי שממוספר אוטומטית (<code class="code-wrap">1, 2, 3...</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Author.Name</code></td>
-<td style="text-align:left"><code>[NotNull, MaxLength(80)]</code></td>
-<td style="text-align:left">שדה חובה (אינו יכול להיות <code>NULL</code>) באורך של עד 80 תווים.</td>
+<td style="text-align:left"><code class="code-nowrap">Author.Name</code></td>
+<td style="text-align:left"><code class="code-wrap">[NotNull, MaxLength(80)]</code></td>
+<td style="text-align:left">שדה חובה (אינו יכול להיות <code class="code-nowrap">NULL</code>) באורך של עד 80 תווים.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Author.Books</code></td>
-<td style="text-align:left"><code>[OneToMany(CascadeOperations = CascadeOperation.All)]</code></td>
-<td style="text-align:left">צד ה-<strong>1</strong> בקשר <code>1:N</code> (סופר אחד כותב ספרים רבים); פעולות קריאה/שמירה/מחיקה מתגלגלות לספריו.</td>
+<td style="text-align:left"><code class="code-nowrap">Author.Books</code></td>
+<td style="text-align:left"><code class="code-wrap">[OneToMany(CascadeOperations = CascadeOperation.All)]</code></td>
+<td style="text-align:left">צד ה-<strong>1</strong> בקשר <code class="code-nowrap">1:N</code> (סופר אחד כותב ספרים רבים); פעולות קריאה/שמירה/מחיקה מתגלגלות לספריו.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Author.Summary</code></td>
-<td style="text-align:left"><code>[Ignore]</code></td>
+<td style="text-align:left"><code class="code-nowrap">Author.Summary</code></td>
+<td style="text-align:left"><code class="code-nowrap">[Ignore]</code></td>
 <td style="text-align:left">מאפיין מחושב לתצוגה בממשק בלבד — <strong>לא</strong> תיווצר עבורו עמודה בטבלה.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>class Book</code></strong></td>
-<td style="text-align:left"><code>[Table(&quot;Books&quot;)]</code></td>
-<td style="text-align:left">קובעת את שם הטבלה במסד (<code>Books</code>).</td>
+<td style="text-align:left"><strong><code class="code-wrap">class Book</code></strong></td>
+<td style="text-align:left"><code class="code-nowrap">[Table(&quot;Books&quot;)]</code></td>
+<td style="text-align:left">קובעת את שם הטבלה במסד (<code class="code-nowrap">Books</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Book.Id</code></td>
-<td style="text-align:left"><code>[PrimaryKey, AutoIncrement]</code></td>
+<td style="text-align:left"><code class="code-nowrap">Book.Id</code></td>
+<td style="text-align:left"><code class="code-wrap">[PrimaryKey, AutoIncrement]</code></td>
 <td style="text-align:left">מפתח ראשי ומספור אוטומטי לכל ספר.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Book.Title</code></td>
-<td style="text-align:left"><code>[NotNull, MaxLength(120)]</code></td>
+<td style="text-align:left"><code class="code-nowrap">Book.Title</code></td>
+<td style="text-align:left"><code class="code-wrap">[NotNull, MaxLength(120)]</code></td>
 <td style="text-align:left">כותרת הספר היא שדה חובה עד 120 תווים.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Book.AuthorId</code></td>
-<td style="text-align:left"><code>[ForeignKey(typeof(Author))]</code></td>
-<td style="text-align:left">צד ה-<strong>N</strong> בקשר <code>1:N</code> — המפתח הזר יושב <strong>תמיד</strong> בצד ה-N ומצביע אל <code>Author</code>.</td>
+<td style="text-align:left"><code class="code-nowrap">Book.AuthorId</code></td>
+<td style="text-align:left"><code class="code-nowrap">[ForeignKey(typeof(Author))]</code></td>
+<td style="text-align:left">צד ה-<strong>N</strong> בקשר <code class="code-nowrap">1:N</code> — המפתח הזר יושב <strong>תמיד</strong> בצד ה-N ומצביע אל <code class="code-nowrap">Author</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Book.Author</code></td>
-<td style="text-align:left"><code>[ManyToOne]</code></td>
-<td style="text-align:left">מאפיין ניווט לסופר האחד שכתב את הספר (נטען אוטומטית ב-<code>GetWithChildrenAsync</code>).</td>
+<td style="text-align:left"><code class="code-nowrap">Book.Author</code></td>
+<td style="text-align:left"><code class="code-nowrap">[ManyToOne]</code></td>
+<td style="text-align:left">מאפיין ניווט לסופר האחד שכתב את הספר (נטען אוטומטית ב-<code class="code-nowrap">GetWithChildrenAsync</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Book.Readers</code></td>
-<td style="text-align:left"><code>[ManyToMany(typeof(BookLoan), CascadeOperations = CascadeOperation.CascadeRead | CascadeOperation.CascadeInsert)]</code></td>
-<td style="text-align:left">קשר <code>M:N</code> מול קוראים דרך טבלת הגישור <code>BookLoan</code> — <strong>בלי <code>CascadeDelete</code></strong> כדי שמחיקת ספר לא תמחק קוראים!</td>
+<td style="text-align:left"><code class="code-nowrap">Book.Readers</code></td>
+<td style="text-align:left"><code class="code-wrap">[ManyToMany(typeof(BookLoan), CascadeOperations = CascadeOperation.CascadeRead | CascadeOperation.CascadeInsert)]</code></td>
+<td style="text-align:left">קשר <code class="code-nowrap">M:N</code> מול קוראים דרך טבלת הגישור <code class="code-nowrap">BookLoan</code> — <strong>בלי <code class="code-nowrap">CascadeDelete</code></strong> כדי שמחיקת ספר לא תמחק קוראים!</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Book.AuthorName</code></td>
-<td style="text-align:left"><code>[Ignore]</code></td>
+<td style="text-align:left"><code class="code-nowrap">Book.AuthorName</code></td>
+<td style="text-align:left"><code class="code-nowrap">[Ignore]</code></td>
 <td style="text-align:left">שדה נוחות ל-XAML בלבד, אינו עמודה בטבלה.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>class Reader</code></strong></td>
-<td style="text-align:left"><code>[Table(&quot;Readers&quot;)]</code></td>
-<td style="text-align:left">קובעת את שם הטבלה (<code>Readers</code>).</td>
+<td style="text-align:left"><strong><code class="code-wrap">class Reader</code></strong></td>
+<td style="text-align:left"><code class="code-nowrap">[Table(&quot;Readers&quot;)]</code></td>
+<td style="text-align:left">קובעת את שם הטבלה (<code class="code-nowrap">Readers</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Reader.Id</code></td>
-<td style="text-align:left"><code>[PrimaryKey, AutoIncrement]</code></td>
+<td style="text-align:left"><code class="code-nowrap">Reader.Id</code></td>
+<td style="text-align:left"><code class="code-wrap">[PrimaryKey, AutoIncrement]</code></td>
 <td style="text-align:left">מפתח ראשי אוטומטי לקורא.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Reader.FullName</code></td>
-<td style="text-align:left"><code>[NotNull, MaxLength(80)]</code></td>
+<td style="text-align:left"><code class="code-nowrap">Reader.FullName</code></td>
+<td style="text-align:left"><code class="code-wrap">[NotNull, MaxLength(80)]</code></td>
 <td style="text-align:left">שם חובה עד 80 תווים.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Reader.CardNumber</code></td>
-<td style="text-align:left"><code>[NotNull, Unique, MaxLength(20)]</code></td>
+<td style="text-align:left"><code class="code-nowrap">Reader.CardNumber</code></td>
+<td style="text-align:left"><code class="code-wrap">[NotNull, Unique, MaxLength(20)]</code></td>
 <td style="text-align:left">מספר כרטיס ספרייה חובה ו<strong>ייחודי</strong> — המסד מונע כפילות!</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Reader.Books</code></td>
-<td style="text-align:left"><code>[ManyToMany(typeof(BookLoan), CascadeOperations = CascadeOperation.CascadeRead | CascadeOperation.CascadeInsert)]</code></td>
-<td style="text-align:left">הצד השני של קשר ה-<code>M:N</code> דרך אותה טבלת גישור <code>BookLoan</code>.</td>
+<td style="text-align:left"><code class="code-nowrap">Reader.Books</code></td>
+<td style="text-align:left"><code class="code-wrap">[ManyToMany(typeof(BookLoan), CascadeOperations = CascadeOperation.CascadeRead | CascadeOperation.CascadeInsert)]</code></td>
+<td style="text-align:left">הצד השני של קשר ה-<code class="code-nowrap">M:N</code> דרך אותה טבלת גישור <code class="code-nowrap">BookLoan</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>class BookLoan</code></strong></td>
-<td style="text-align:left"><code>[Table(&quot;BookLoans&quot;)]</code></td>
-<td style="text-align:left">טבלת הגישור (Junction Table) השוברת את קשר ה-<code>M:N</code>.</td>
+<td style="text-align:left"><strong><code class="code-wrap">class BookLoan</code></strong></td>
+<td style="text-align:left"><code class="code-nowrap">[Table(&quot;BookLoans&quot;)]</code></td>
+<td style="text-align:left">טבלת הגישור (Junction Table) השוברת את קשר ה-<code class="code-nowrap">M:N</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>BookLoan.Id</code></td>
-<td style="text-align:left"><code>[PrimaryKey, AutoIncrement]</code></td>
+<td style="text-align:left"><code class="code-nowrap">BookLoan.Id</code></td>
+<td style="text-align:left"><code class="code-wrap">[PrimaryKey, AutoIncrement]</code></td>
 <td style="text-align:left">מפתח ראשי אוטומטי לכל רשומת השאלה.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>BookLoan.BookId</code></td>
-<td style="text-align:left"><code>[ForeignKey(typeof(Book))]</code></td>
-<td style="text-align:left">מפתח זר ראשון המצביע אל טבלת <code>Books</code>.</td>
+<td style="text-align:left"><code class="code-nowrap">BookLoan.BookId</code></td>
+<td style="text-align:left"><code class="code-nowrap">[ForeignKey(typeof(Book))]</code></td>
+<td style="text-align:left">מפתח זר ראשון המצביע אל טבלת <code class="code-nowrap">Books</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>BookLoan.ReaderId</code></td>
-<td style="text-align:left"><code>[ForeignKey(typeof(Reader))]</code></td>
-<td style="text-align:left">מפתח זר שני המצביע אל טבלת <code>Readers</code>.</td>
+<td style="text-align:left"><code class="code-nowrap">BookLoan.ReaderId</code></td>
+<td style="text-align:left"><code class="code-nowrap">[ForeignKey(typeof(Reader))]</code></td>
+<td style="text-align:left">מפתח זר שני המצביע אל טבלת <code class="code-nowrap">Readers</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>BookLoan.Book</code> / <code>Reader</code></td>
-<td style="text-align:left"><code>[ManyToOne]</code></td>
+<td style="text-align:left"><code class="code-nowrap">BookLoan.Book</code> / <code class="code-nowrap">Reader</code></td>
+<td style="text-align:left"><code class="code-nowrap">[ManyToOne]</code></td>
 <td style="text-align:left">מאפייני ניווט בצד ה-N לשתי ישויות ההורה של ההשאלה.</td>
 </tr>
 </tbody>
@@ -1665,24 +1676,24 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>Teacher.cs</code></strong></td>
-<td style="text-align:left">מקביל ל-<code>Author</code> (צד ה-1)</td>
-<td style="text-align:left"><code>using</code>s, שם טבלה <code>&quot;Teachers&quot;</code>, מפתח ראשי אוטומטי, אילוצי <code>NotNull</code>/<code>MaxLength</code>, קשר <code>[OneToMany]</code> ל-<code>Courses</code> עם <code>CascadeOperation.All</code>, ו-<code>[Ignore]</code> על <code>DisplayInfo</code>.</td>
+<td style="text-align:left"><strong><code class="code-nowrap">Teacher.cs</code></strong></td>
+<td style="text-align:left">מקביל ל-<code class="code-nowrap">Author</code> (צד ה-1)</td>
+<td style="text-align:left"><code class="code-nowrap">using</code>s, שם טבלה <code class="code-nowrap">&quot;Teachers&quot;</code>, מפתח ראשי אוטומטי, אילוצי <code class="code-nowrap">NotNull</code>/<code class="code-nowrap">MaxLength</code>, קשר <code class="code-nowrap">[OneToMany]</code> ל-<code class="code-nowrap">Courses</code> עם <code class="code-nowrap">CascadeOperation.All</code>, ו-<code class="code-nowrap">[Ignore]</code> על <code class="code-nowrap">DisplayInfo</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>Course.cs</code></strong></td>
-<td style="text-align:left">מקביל ל-<code>Book</code> (צד N למורה + M:N לתלמידים)</td>
-<td style="text-align:left"><code>using</code>s, שם טבלה <code>&quot;Courses&quot;</code>, מפתח ראשי, אילוצי <code>Title</code>/<code>Description</code>, <code>[ForeignKey]</code> על <code>TeacherId</code>, <code>[ManyToOne]</code> על <code>Teacher</code>, <code>[ManyToMany]</code> על <code>Students</code> דרך <code>Enrollment</code> (ללא <code>CascadeDelete</code>!), ו-<code>[Ignore]</code> על <code>TeacherName</code>.</td>
+<td style="text-align:left"><strong><code class="code-nowrap">Course.cs</code></strong></td>
+<td style="text-align:left">מקביל ל-<code class="code-nowrap">Book</code> (צד N למורה + M:N לתלמידים)</td>
+<td style="text-align:left"><code class="code-nowrap">using</code>s, שם טבלה <code class="code-nowrap">&quot;Courses&quot;</code>, מפתח ראשי, אילוצי <code class="code-nowrap">Title</code>/<code class="code-nowrap">Description</code>, <code class="code-nowrap">[ForeignKey]</code> על <code class="code-nowrap">TeacherId</code>, <code class="code-nowrap">[ManyToOne]</code> על <code class="code-nowrap">Teacher</code>, <code class="code-nowrap">[ManyToMany]</code> על <code class="code-nowrap">Students</code> דרך <code class="code-nowrap">Enrollment</code> (ללא <code class="code-nowrap">CascadeDelete</code>!), ו-<code class="code-nowrap">[Ignore]</code> על <code class="code-nowrap">TeacherName</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>Student.cs</code></strong></td>
-<td style="text-align:left">מקביל ל-<code>Reader</code> (צד M:N לקורסים)</td>
-<td style="text-align:left"><code>using</code>s, שם טבלה <code>&quot;Students&quot;</code>, מפתח ראשי, אילוצי שם פרטי ומשפחה, <code>[NotNull, Unique, MaxLength(100)]</code> על <code>Email</code>, <code>[ManyToMany]</code> על <code>Courses</code>, ו-<code>[Ignore]</code> על <strong>שני</strong> השדות המחושבים (<code>FullName</code> ו-<code>GradeLevelHebrew</code>).</td>
+<td style="text-align:left"><strong><code class="code-nowrap">Student.cs</code></strong></td>
+<td style="text-align:left">מקביל ל-<code class="code-nowrap">Reader</code> (צד M:N לקורסים)</td>
+<td style="text-align:left"><code class="code-nowrap">using</code>s, שם טבלה <code class="code-nowrap">&quot;Students&quot;</code>, מפתח ראשי, אילוצי שם פרטי ומשפחה, <code class="code-wrap">[NotNull, Unique, MaxLength(100)]</code> על <code class="code-nowrap">Email</code>, <code class="code-nowrap">[ManyToMany]</code> על <code class="code-nowrap">Courses</code>, ו-<code class="code-nowrap">[Ignore]</code> על <strong>שני</strong> השדות המחושבים (<code class="code-nowrap">FullName</code> ו-<code class="code-nowrap">GradeLevelHebrew</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>Enrollment.cs</code></strong></td>
-<td style="text-align:left">מקביל ל-<code>BookLoan</code> (טבלת גישור)</td>
-<td style="text-align:left"><code>using</code>s, שם טבלה <code>&quot;Enrollments&quot;</code>, מפתח ראשי, שני <code>[ForeignKey]</code> (<code>StudentId</code>, <code>CourseId</code>), ושני <code>[ManyToOne]</code> (<code>Student</code>, <code>Course</code>).</td>
+<td style="text-align:left"><strong><code class="code-nowrap">Enrollment.cs</code></strong></td>
+<td style="text-align:left">מקביל ל-<code class="code-nowrap">BookLoan</code> (טבלת גישור)</td>
+<td style="text-align:left"><code class="code-nowrap">using</code>s, שם טבלה <code class="code-nowrap">&quot;Enrollments&quot;</code>, מפתח ראשי, שני <code class="code-nowrap">[ForeignKey]</code> (<code class="code-nowrap">StudentId</code>, <code class="code-nowrap">CourseId</code>), ושני <code class="code-nowrap">[ManyToOne]</code> (<code class="code-nowrap">Student</code>, <code class="code-nowrap">Course</code>).</td>
 </tr>
 </tbody>
 </table>
@@ -1743,71 +1754,71 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:left">פעולה (<code>Method</code>)</th>
+<th style="text-align:left">פעולה (<code class="code-nowrap">Method</code>)</th>
 <th style="text-align:left">מה היא מספקת / מחזירה?</th>
 <th style="text-align:left">דוגמת קריאה</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>new SQLiteAsyncConnection(path, flags)</code></td>
+<td style="text-align:left"><code class="code-wrap">new SQLiteAsyncConnection(path, flags)</code></td>
 <td style="text-align:left">יוצרת חיבור אסינכרוני לקובץ ה-SQLite בנתיב ובהרשאות שצוינו.</td>
-<td style="text-align:left"><code>_database = new SQLiteAsyncConnection(_dbPath, Constants.Flags);</code></td>
+<td style="text-align:left"><code class="code-wrap">_database = new SQLiteAsyncConnection(_dbPath, Constants.Flags);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>CreateTableAsync&lt;T&gt;()</code></td>
-<td style="text-align:left">יוצרת טבלה לפי המודל <code>T</code> אם אינה קיימת (אידמפוטנטית — לא מוחקת נתונים). מחזירה <code>Task&lt;CreateTableResult&gt;</code>.</td>
-<td style="text-align:left"><code>await _database.CreateTableAsync&lt;Teacher&gt;();</code></td>
+<td style="text-align:left"><code class="code-nowrap">CreateTableAsync&lt;T&gt;()</code></td>
+<td style="text-align:left">יוצרת טבלה לפי המודל <code class="code-nowrap">T</code> אם אינה קיימת (אידמפוטנטית — לא מוחקת נתונים). מחזירה <code class="code-nowrap">Task&lt;CreateTableResult&gt;</code>.</td>
+<td style="text-align:left"><code class="code-wrap">await _database.CreateTableAsync&lt;Teacher&gt;();</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>InsertAsync(object)</code></td>
-<td style="text-align:left">מוסיפה רשומה חדשה לטבלה, ממלאת אוטומטית את שדה ה-<code>Id</code> (AutoIncrement), ומחזירה <code>Task&lt;int&gt;</code> (מספר השורות שנוספו, לרוב <code>1</code>).</td>
-<td style="text-align:left"><code>int rows = await _database!.InsertAsync(teacher);</code></td>
+<td style="text-align:left"><code class="code-nowrap">InsertAsync(object)</code></td>
+<td style="text-align:left">מוסיפה רשומה חדשה לטבלה, ממלאת אוטומטית את שדה ה-<code class="code-nowrap">Id</code> (AutoIncrement), ומחזירה <code class="code-nowrap">Task&lt;int&gt;</code> (מספר השורות שנוספו, לרוב <code class="code-nowrap">1</code>).</td>
+<td style="text-align:left"><code class="code-wrap">int rows = await _database!.InsertAsync(teacher);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>UpdateAsync(object)</code></td>
-<td style="text-align:left">מאתרת רשומה קיימת לפי ה-<code>PrimaryKey</code> ומעדכנת את עמודותיה. מחזירה <code>Task&lt;int&gt;</code> (מספר השורות שעודכנו).</td>
-<td style="text-align:left"><code>int rows = await _database!.UpdateAsync(teacher);</code></td>
+<td style="text-align:left"><code class="code-nowrap">UpdateAsync(object)</code></td>
+<td style="text-align:left">מאתרת רשומה קיימת לפי ה-<code class="code-nowrap">PrimaryKey</code> ומעדכנת את עמודותיה. מחזירה <code class="code-nowrap">Task&lt;int&gt;</code> (מספר השורות שעודכנו).</td>
+<td style="text-align:left"><code class="code-wrap">int rows = await _database!.UpdateAsync(teacher);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>DeleteAsync(object)</code></td>
-<td style="text-align:left">מוחקת רשומה בודדת לפי ה-<code>PrimaryKey</code> שלה. מחזירה <code>Task&lt;int&gt;</code> (מספר השורות שנמחקו).</td>
-<td style="text-align:left"><code>int rows = await _database!.DeleteAsync(teacher);</code></td>
+<td style="text-align:left"><code class="code-nowrap">DeleteAsync(object)</code></td>
+<td style="text-align:left">מוחקת רשומה בודדת לפי ה-<code class="code-nowrap">PrimaryKey</code> שלה. מחזירה <code class="code-nowrap">Task&lt;int&gt;</code> (מספר השורות שנמחקו).</td>
+<td style="text-align:left"><code class="code-wrap">int rows = await _database!.DeleteAsync(teacher);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>DeleteAllAsync&lt;T&gt;()</code></td>
-<td style="text-align:left">מוחקת את <strong>כל</strong> השורות מטבלה <code>T</code> (מבלי למחוק את הטבלה עצמה). מחזירה <code>Task&lt;int&gt;</code>.</td>
-<td style="text-align:left"><code>await _database!.DeleteAllAsync&lt;Enrollment&gt;();</code></td>
+<td style="text-align:left"><code class="code-nowrap">DeleteAllAsync&lt;T&gt;()</code></td>
+<td style="text-align:left">מוחקת את <strong>כל</strong> השורות מטבלה <code class="code-nowrap">T</code> (מבלי למחוק את הטבלה עצמה). מחזירה <code class="code-nowrap">Task&lt;int&gt;</code>.</td>
+<td style="text-align:left"><code class="code-wrap">await _database!.DeleteAllAsync&lt;Enrollment&gt;();</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>Table&lt;T&gt;()</code></td>
-<td style="text-align:left">מחזירה אובייקט שאילתה (<code>AsyncTableQuery&lt;T&gt;</code>) שעליו ניתן לשרשר פקודות LINQ (<code>Where</code>, <code>OrderBy</code>, <code>Skip</code>, <code>Take</code>).</td>
-<td style="text-align:left"><code>_database!.Table&lt;Teacher&gt;()</code></td>
+<td style="text-align:left"><code class="code-nowrap">Table&lt;T&gt;()</code></td>
+<td style="text-align:left">מחזירה אובייקט שאילתה (<code class="code-nowrap">AsyncTableQuery&lt;T&gt;</code>) שעליו ניתן לשרשר פקודות LINQ (<code class="code-nowrap">Where</code>, <code class="code-nowrap">OrderBy</code>, <code class="code-nowrap">Skip</code>, <code class="code-nowrap">Take</code>).</td>
+<td style="text-align:left"><code class="code-nowrap">_database!.Table&lt;Teacher&gt;()</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>.OrderBy(...)</code> / <code>.ThenBy(...)</code></td>
-<td style="text-align:left">ממיינות את התוצאות לפי שדה אחד או יותר (מתורגמות ל-<code>ORDER BY</code> ב-SQL).</td>
-<td style="text-align:left"><code>.OrderBy(s =&gt; s.LastName).ThenBy(s =&gt; s.FirstName)</code></td>
+<td style="text-align:left"><code class="code-nowrap">.OrderBy(...)</code> / <code class="code-nowrap">.ThenBy(...)</code></td>
+<td style="text-align:left">ממיינות את התוצאות לפי שדה אחד או יותר (מתורגמות ל-<code class="code-wrap">ORDER BY</code> ב-SQL).</td>
+<td style="text-align:left"><code class="code-wrap">.OrderBy(s =&gt; s.LastName).ThenBy(s =&gt; s.FirstName)</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>.Where(predicate)</code></td>
-<td style="text-align:left">מסננת שורות לפי תנאי (מתורגמת ל-<code>WHERE</code> ב-SQL).</td>
-<td style="text-align:left"><code>.Where(c =&gt; c.TeacherId == teacher.Id)</code></td>
+<td style="text-align:left"><code class="code-nowrap">.Where(predicate)</code></td>
+<td style="text-align:left">מסננת שורות לפי תנאי (מתורגמת ל-<code class="code-nowrap">WHERE</code> ב-SQL).</td>
+<td style="text-align:left"><code class="code-wrap">.Where(c =&gt; c.TeacherId == teacher.Id)</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>.ToListAsync()</code></td>
-<td style="text-align:left">מריצה את השאילתה מול המסד ומחזירה <code>Task&lt;List&lt;T&gt;&gt;</code> (רשימה ריקה אם אין תוצאות).</td>
-<td style="text-align:left"><code>await _database!.Table&lt;Teacher&gt;().ToListAsync();</code></td>
+<td style="text-align:left"><code class="code-nowrap">.ToListAsync()</code></td>
+<td style="text-align:left">מריצה את השאילתה מול המסד ומחזירה <code class="code-nowrap">Task&lt;List&lt;T&gt;&gt;</code> (רשימה ריקה אם אין תוצאות).</td>
+<td style="text-align:left"><code class="code-wrap">await _database!.Table&lt;Teacher&gt;().ToListAsync();</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>.FirstOrDefaultAsync(predicate)</code></td>
-<td style="text-align:left">מחזירה את הרשומה הראשונה התואמת לתנאי (<code>Task&lt;T?&gt;</code>), או <strong><code>null</code></strong> אם לא נמצאה התאמה.</td>
-<td style="text-align:left"><code>await _database!.Table&lt;Teacher&gt;().FirstOrDefaultAsync(t =&gt; t.Id == id);</code></td>
+<td style="text-align:left"><code class="code-nowrap">.FirstOrDefaultAsync(predicate)</code></td>
+<td style="text-align:left">מחזירה את הרשומה הראשונה התואמת לתנאי (<code class="code-nowrap">Task&lt;T?&gt;</code>), או <strong><code class="code-nowrap">null</code></strong> אם לא נמצאה התאמה.</td>
+<td style="text-align:left"><code class="code-wrap">await _database!.Table&lt;Teacher&gt;().FirstOrDefaultAsync(t =&gt; t.Id == id);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>.CountAsync()</code></td>
-<td style="text-align:left">סופרת כמה שורות קיימות בטבלה (מתורגמת ל-<code>SELECT COUNT(*)</code>). מחזירה <code>Task&lt;int&gt;</code>.</td>
-<td style="text-align:left"><code>int count = await _database!.Table&lt;Student&gt;().CountAsync();</code></td>
+<td style="text-align:left"><code class="code-nowrap">.CountAsync()</code></td>
+<td style="text-align:left">סופרת כמה שורות קיימות בטבלה (מתורגמת ל-<code class="code-wrap">SELECT COUNT(*)</code>). מחזירה <code class="code-nowrap">Task&lt;int&gt;</code>.</td>
+<td style="text-align:left"><code class="code-wrap">int count = await _database!.Table&lt;Student&gt;().CountAsync();</code></td>
 </tr>
 </tbody>
 </table>
@@ -1815,7 +1826,7 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <h2>חלק 3: שלב-אחר-שלב בבניית <code>DatabaseService.cs</code> (דוגמה מלאה לניתוח והעתקה)</h2>
 <p>פתחו את <code>PlayWithSQLITE/Services/DatabaseService.cs</code>. נבנה כעת את השלד המרכזי וננתח <strong>כל שורה</strong>:</p>
 <h3>צעד 3.1 — שדה החיבור והבנאים (Constructors)</h3>
-<p>הוסיפו <code>using SQLite;</code> בראש הקובץ, הגדירו את שדה החיבור האסינכרוני ועדכנו את הבנאי להשתמש ב-<code>Constants.DatabasePath</code>:</p>
+<p>הוסיפו <code>using SQLite;</code> בראש הקובץ והגדירו את שדה החיבור האסינכרוני (שימו לב שהבנאי כבר לוקח את הנתיב ישירות מ-<code>Constants.DatabasePath</code>!):</p>
 <pre><code class="language-csharp"><div class="code-block" dir="ltr"><div class="code-header"><span class="code-lang">CSHARP</span></div><pre class="highlight"><code><span class="k">private</span><span class="w"> </span><span class="n">SQLiteAsyncConnection</span><span class="o">?</span><span class="w"> </span><span class="n">_database</span><span class="p">;</span><span class="w"> </span><span class="c1">// ? מציין שלפני הפנייה הראשונה החיבור עדיין null</span>
 <span class="k">private</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">_dbPath</span><span class="p">;</span>
 
@@ -1974,49 +1985,49 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>GetCoursesAsync(bool includeRelations = false)</code></td>
+<td style="text-align:left"><code class="code-wrap">GetCoursesAsync(bool includeRelations = false)</code></td>
 <td style="text-align:left">דגל קשרים (יופעל בשלב 3)</td>
-<td style="text-align:left">לקרוא ל-<code>InitDBAsync()</code>, לשלוף את כל ה-<code>Course</code> ממוינים לפי <code>Title</code>, ולהחזיר <code>List&lt;Course&gt;</code>.</td>
+<td style="text-align:left">לקרוא ל-<code class="code-nowrap">InitDBAsync()</code>, לשלוף את כל ה-<code class="code-nowrap">Course</code> ממוינים לפי <code class="code-nowrap">Title</code>, ולהחזיר <code class="code-nowrap">List&lt;Course&gt;</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>GetCourseByIdAsync(int id, bool includeRelations = true)</code></td>
-<td style="text-align:left"><code>int id</code></td>
-<td style="text-align:left">לשלוף קורס בודד לפי <code>c =&gt; c.Id == id</code> בעזרת <code>FirstOrDefaultAsync</code>, ולהחזיר <code>Course?</code>.</td>
+<td style="text-align:left"><code class="code-wrap">GetCourseByIdAsync(int id, bool includeRelations = true)</code></td>
+<td style="text-align:left"><code class="code-wrap">int id</code></td>
+<td style="text-align:left">לשלוף קורס בודד לפי <code class="code-wrap">c =&gt; c.Id == id</code> בעזרת <code class="code-nowrap">FirstOrDefaultAsync</code>, ולהחזיר <code class="code-nowrap">Course?</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>SaveCourseAsync(Course course)</code></td>
-<td style="text-align:left"><code>Course course</code></td>
-<td style="text-align:left">דפוס Upsert: אם <code>course.Id != 0</code> ➡️ <code>UpdateAsync</code>, אחרת <code>InsertAsync</code>.</td>
+<td style="text-align:left"><code class="code-wrap">SaveCourseAsync(Course course)</code></td>
+<td style="text-align:left"><code class="code-wrap">Course course</code></td>
+<td style="text-align:left">דפוס Upsert: אם <code class="code-wrap">course.Id != 0</code> ➡️ <code class="code-nowrap">UpdateAsync</code>, אחרת <code class="code-nowrap">InsertAsync</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>DeleteCourseAsync(Course course)</code></td>
-<td style="text-align:left"><code>Course course</code></td>
-<td style="text-align:left">למחוק את הקורס עם <code>DeleteAsync(course)</code> ולהחזיר <code>int</code>.</td>
+<td style="text-align:left"><code class="code-wrap">DeleteCourseAsync(Course course)</code></td>
+<td style="text-align:left"><code class="code-wrap">Course course</code></td>
+<td style="text-align:left">למחוק את הקורס עם <code class="code-nowrap">DeleteAsync(course)</code> ולהחזיר <code class="code-nowrap">int</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>GetStudentsAsync(int skip = 0, int take = 20)</code></td>
-<td style="text-align:left"><code>skip</code>, <code>take</code> (יופעלו בשלב 4)</td>
-<td style="text-align:left">לשלוף את כל ה-<code>Student</code> ממוינים לפי <code>LastName</code> ואז <code>ThenBy(s =&gt; s.FirstName)</code>.</td>
+<td style="text-align:left"><code class="code-wrap">GetStudentsAsync(int skip = 0, int take = 20)</code></td>
+<td style="text-align:left"><code class="code-nowrap">skip</code>, <code class="code-nowrap">take</code> (יופעלו בשלב 4)</td>
+<td style="text-align:left">לשלוף את כל ה-<code class="code-nowrap">Student</code> ממוינים לפי <code class="code-nowrap">LastName</code> ואז <code class="code-wrap">ThenBy(s =&gt; s.FirstName)</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>GetStudentsCountAsync()</code></td>
+<td style="text-align:left"><code class="code-nowrap">GetStudentsCountAsync()</code></td>
 <td style="text-align:left">ללא</td>
-<td style="text-align:left">לספור את סך כל התלמידים בטבלה בעזרת <code>_database!.Table&lt;Student&gt;().CountAsync()</code>.</td>
+<td style="text-align:left">לספור את סך כל התלמידים בטבלה בעזרת <code class="code-wrap">_database!.Table&lt;Student&gt;().CountAsync()</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>GetStudentByIdAsync(int id, bool includeCourses = false)</code></td>
-<td style="text-align:left"><code>int id</code></td>
-<td style="text-align:left">לשלוף תלמיד בודד לפי <code>s =&gt; s.Id == id</code> בעזרת <code>FirstOrDefaultAsync</code>.</td>
+<td style="text-align:left"><code class="code-wrap">GetStudentByIdAsync(int id, bool includeCourses = false)</code></td>
+<td style="text-align:left"><code class="code-wrap">int id</code></td>
+<td style="text-align:left">לשלוף תלמיד בודד לפי <code class="code-wrap">s =&gt; s.Id == id</code> בעזרת <code class="code-nowrap">FirstOrDefaultAsync</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>SaveStudentAsync(Student student)</code></td>
-<td style="text-align:left"><code>Student student</code></td>
-<td style="text-align:left">דפוס Upsert: אם <code>student.Id != 0</code> ➡️ <code>UpdateAsync</code>, אחרת <code>InsertAsync</code>.</td>
+<td style="text-align:left"><code class="code-wrap">SaveStudentAsync(Student student)</code></td>
+<td style="text-align:left"><code class="code-wrap">Student student</code></td>
+<td style="text-align:left">דפוס Upsert: אם <code class="code-wrap">student.Id != 0</code> ➡️ <code class="code-nowrap">UpdateAsync</code>, אחרת <code class="code-nowrap">InsertAsync</code>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>DeleteStudentAsync(Student student)</code></td>
-<td style="text-align:left"><code>Student student</code></td>
-<td style="text-align:left">למחוק את התלמיד עם <code>DeleteAsync(student)</code> ולהחזיר <code>int</code>.</td>
+<td style="text-align:left"><code class="code-wrap">DeleteStudentAsync(Student student)</code></td>
+<td style="text-align:left"><code class="code-wrap">Student student</code></td>
+<td style="text-align:left">למחוק את התלמיד עם <code class="code-nowrap">DeleteAsync(student)</code> ולהחזיר <code class="code-nowrap">int</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -2048,41 +2059,41 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:left">פעולה (<code>Extension Method</code>)</th>
+<th style="text-align:left">פעולה (<code class="code-wrap">Extension Method</code>)</th>
 <th style="text-align:left">מה היא מספקת / מחזירה?</th>
 <th style="text-align:left">דוגמת קריאה</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>GetWithChildrenAsync&lt;T&gt;(id)</code></td>
-<td style="text-align:left">שולפת ישות יחידה לפי <code>PrimaryKey</code> (<code>id</code>) וממלאת אוטומטית את כל מאפייני הניווט שלה (<code>[OneToMany]</code>, <code>[ManyToOne]</code>, <code>[ManyToMany]</code>). מחזירה <code>Task&lt;T&gt;</code> <em>(שימו לב: זורקת <code>InvalidOperationException</code> אם המזהה לא קיים!)</em></td>
-<td style="text-align:left"><code>var teacher = await _database!.GetWithChildrenAsync&lt;Teacher&gt;(id);</code></td>
+<td style="text-align:left"><code class="code-nowrap">GetWithChildrenAsync&lt;T&gt;(id)</code></td>
+<td style="text-align:left">שולפת ישות יחידה לפי <code class="code-nowrap">PrimaryKey</code> (<code class="code-nowrap">id</code>) וממלאת אוטומטית את כל מאפייני הניווט שלה (<code class="code-nowrap">[OneToMany]</code>, <code class="code-nowrap">[ManyToOne]</code>, <code class="code-nowrap">[ManyToMany]</code>). מחזירה <code class="code-nowrap">Task&lt;T&gt;</code> <em>(שימו לב: זורקת <code class="code-nowrap">InvalidOperationException</code> אם המזהה לא קיים!)</em></td>
+<td style="text-align:left"><code class="code-wrap">var teacher = await _database!.GetWithChildrenAsync&lt;Teacher&gt;(id);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>GetAllWithChildrenAsync&lt;T&gt;()</code></td>
-<td style="text-align:left">שולפת את <strong>כל</strong> השורות בטבלה <code>T</code> וממלאת עבור כל אחת מהן את ההורים/הילדים המקושרים. מחזירה <code>Task&lt;List&lt;T&gt;&gt;</code>.</td>
-<td style="text-align:left"><code>var courses = await _database!.GetAllWithChildrenAsync&lt;Course&gt;();</code></td>
+<td style="text-align:left"><code class="code-nowrap">GetAllWithChildrenAsync&lt;T&gt;()</code></td>
+<td style="text-align:left">שולפת את <strong>כל</strong> השורות בטבלה <code class="code-nowrap">T</code> וממלאת עבור כל אחת מהן את ההורים/הילדים המקושרים. מחזירה <code class="code-nowrap">Task&lt;List&lt;T&gt;&gt;</code>.</td>
+<td style="text-align:left"><code class="code-wrap">var courses = await _database!.GetAllWithChildrenAsync&lt;Course&gt;();</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>InsertWithChildrenAsync(obj)</code> <em>(העשרה)</em></td>
-<td style="text-align:left">שומרת ישות חדשה <strong>וגם</strong> את ישויות הילדים שלה שמסומנות ב-<code>CascadeInsert</code> / <code>All</code> בפעולה אחת (<code>Task</code>).</td>
-<td style="text-align:left"><code>await _database!.InsertWithChildrenAsync(teacherWithCourses);</code></td>
+<td style="text-align:left"><code class="code-nowrap">InsertWithChildrenAsync(obj)</code> <em>(העשרה)</em></td>
+<td style="text-align:left">שומרת ישות חדשה <strong>וגם</strong> את ישויות הילדים שלה שמסומנות ב-<code class="code-nowrap">CascadeInsert</code> / <code class="code-nowrap">All</code> בפעולה אחת (<code class="code-nowrap">Task</code>).</td>
+<td style="text-align:left"><code class="code-wrap">await _database!.InsertWithChildrenAsync(teacherWithCourses);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>UpdateWithChildrenAsync(obj)</code> <em>(העשרה)</em></td>
-<td style="text-align:left">מעדכנת את המפתחות הזרים וטבלאות הגישור לפי השינויים שבוצעו ברשימות הניווט של האובייקט (<code>Task</code>).</td>
-<td style="text-align:left"><code>await _database!.UpdateWithChildrenAsync(student);</code></td>
+<td style="text-align:left"><code class="code-nowrap">UpdateWithChildrenAsync(obj)</code> <em>(העשרה)</em></td>
+<td style="text-align:left">מעדכנת את המפתחות הזרים וטבלאות הגישור לפי השינויים שבוצעו ברשימות הניווט של האובייקט (<code class="code-nowrap">Task</code>).</td>
+<td style="text-align:left"><code class="code-wrap">await _database!.UpdateWithChildrenAsync(student);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>DeleteAsync(obj, recursive: true)</code> <em>(העשרה)</em></td>
-<td style="text-align:left">מוחקת את הישות <strong>וגם</strong> רקורסיבית את הילדים המסומנים ב-<code>CascadeDelete</code> <em>(זהירות בקשר <code>M:N</code> — עדיפה מחיקה מבוקרת כמו בדוגמה 4!)</em></td>
-<td style="text-align:left"><code>await _database!.DeleteAsync(teacher, recursive: true);</code></td>
+<td style="text-align:left"><code class="code-wrap">DeleteAsync(obj, recursive: true)</code> <em>(העשרה)</em></td>
+<td style="text-align:left">מוחקת את הישות <strong>וגם</strong> רקורסיבית את הילדים המסומנים ב-<code class="code-nowrap">CascadeDelete</code> <em>(זהירות בקשר <code class="code-nowrap">M:N</code> — עדיפה מחיקה מבוקרת כמו בדוגמה 4!)</em></td>
+<td style="text-align:left"><code class="code-wrap">await _database!.DeleteAsync(teacher, recursive: true);</code></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>.FirstOrDefaultAsync(e =&gt; ... &amp;&amp; ...)</code> <em>(מ-<code>sqlite-net-pcl</code>)</em></td>
-<td style="text-align:left">מאתרת רשומת גישור יחידה לפי שני מפתחות זרים יחד (<code>StudentId</code> ו-<code>CourseId</code>) למניעת כפילות. מחזירה <code>Task&lt;Enrollment?&gt;</code>.</td>
-<td style="text-align:left"><code>await _database!.Table&lt;Enrollment&gt;().FirstOrDefaultAsync(e =&gt; e.StudentId == sid &amp;&amp; e.CourseId == cid);</code></td>
+<td style="text-align:left"><code class="code-wrap">.FirstOrDefaultAsync(e =&gt; ... &amp;&amp; ...)</code> <em>(מ-<code class="code-nowrap">sqlite-net-pcl</code>)</em></td>
+<td style="text-align:left">מאתרת רשומת גישור יחידה לפי שני מפתחות זרים יחד (<code class="code-nowrap">StudentId</code> ו-<code class="code-nowrap">CourseId</code>) למניעת כפילות. מחזירה <code class="code-nowrap">Task&lt;Enrollment?&gt;</code>.</td>
+<td style="text-align:left"><code class="code-wrap">await _database!.Table&lt;Enrollment&gt;().FirstOrDefaultAsync(e =&gt; e.StudentId == sid &amp;&amp; e.CourseId == cid);</code></td>
 </tr>
 </tbody>
 </table>
@@ -2212,53 +2223,53 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <thead>
 <tr>
 <th style="text-align:left">מתודה לשדרוג / מימוש</th>
-<th style="text-align:left">קלט (<code>Parameters</code>)</th>
+<th style="text-align:left">קלט (<code class="code-nowrap">Parameters</code>)</th>
 <th style="text-align:left">מה עליה לבצע ולהחזיר?</th>
 <th style="text-align:left">לאיזו דוגמה היא מקבילה?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>GetCourseByIdAsync</code></strong></td>
-<td style="text-align:left"><code>int id, bool includeRelations = true</code></td>
-<td style="text-align:left">הפעולה מקבלת מזהה קורס ודגל האם לכלול נתונים קשורים, ומחזירה את הקורס שהמזהה שלו שווה ל-<code>id</code> ובהתאם לדגל האם לטעון גם את הרשומות הקשורות אליו (המורה והתלמידים). אם לא נמצא קורס עם המזהה המבוקש על הפעולה להחזיר <code>null</code>. <em>(שימו לב: פעולת הגישה למסד הנתונים עם נתונים קשורים עלולה לזרוק חריגה — Exception — ולכן יש לטפל בכך).</em></td>
-<td style="text-align:left">דוגמה 1 (<code>GetTeacherByIdAsync</code>)</td>
+<td style="text-align:left"><strong><code class="code-nowrap">GetCourseByIdAsync</code></strong></td>
+<td style="text-align:left"><code class="code-wrap">int id, bool includeRelations = true</code></td>
+<td style="text-align:left">הפעולה מקבלת מזהה קורס ודגל האם לכלול נתונים קשורים, ומחזירה את הקורס שהמזהה שלו שווה ל-<code class="code-nowrap">id</code> ובהתאם לדגל האם לטעון גם את הרשומות הקשורות אליו (המורה והתלמידים). אם לא נמצא קורס עם המזהה המבוקש על הפעולה להחזיר <code class="code-nowrap">null</code>. <em>(שימו לב: פעולת הגישה למסד הנתונים עם נתונים קשורים עלולה לזרוק חריגה — Exception — ולכן יש לטפל בכך).</em></td>
+<td style="text-align:left">דוגמה 1 (<code class="code-nowrap">GetTeacherByIdAsync</code>)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>GetStudentByIdAsync</code></strong></td>
-<td style="text-align:left"><code>int id, bool includeCourses = false</code></td>
-<td style="text-align:left">הפעולה מקבלת מזהה תלמיד ודגל האם לכלול את הקורסים שלו, ומחזירה את התלמיד שהמזהה שלו שווה ל-<code>id</code> ובהתאם לדגל האם לכלול גם את רשימת הקורסים שאליהם הוא רשום. אם לא נמצא תלמיד עם המזהה המבוקש על הפעולה להחזיר <code>null</code>. <em>(שימו לב: גם כאן טעינה עם נתונים קשורים עלולה לזרוק חריגה כאשר המזהה לא קיים).</em></td>
-<td style="text-align:left">דוגמה 1 (<code>GetTeacherByIdAsync</code>)</td>
+<td style="text-align:left"><strong><code class="code-nowrap">GetStudentByIdAsync</code></strong></td>
+<td style="text-align:left"><code class="code-wrap">int id, bool includeCourses = false</code></td>
+<td style="text-align:left">הפעולה מקבלת מזהה תלמיד ודגל האם לכלול את הקורסים שלו, ומחזירה את התלמיד שהמזהה שלו שווה ל-<code class="code-nowrap">id</code> ובהתאם לדגל האם לכלול גם את רשימת הקורסים שאליהם הוא רשום. אם לא נמצא תלמיד עם המזהה המבוקש על הפעולה להחזיר <code class="code-nowrap">null</code>. <em>(שימו לב: גם כאן טעינה עם נתונים קשורים עלולה לזרוק חריגה כאשר המזהה לא קיים).</em></td>
+<td style="text-align:left">דוגמה 1 (<code class="code-nowrap">GetTeacherByIdAsync</code>)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>GetEnrollmentsAsync</code></strong></td>
+<td style="text-align:left"><strong><code class="code-nowrap">GetEnrollmentsAsync</code></strong></td>
 <td style="text-align:left">ללא</td>
 <td style="text-align:left">הפעולה אינה מקבלת פרמטרים; היא מוודאת שהמסד מאותחל ומחזירה את רשימת כל רשומות הרישום הקיימות במסד הנתונים, כך שכל רשומת רישום תכלול בתוכה גם את פרטי התלמיד המלאים וגם את פרטי הקורס המלאים המקושרים אליה.</td>
-<td style="text-align:left">דוגמה 2 (<code>GetCoursesAsync</code>)</td>
+<td style="text-align:left">דוגמה 2 (<code class="code-nowrap">GetCoursesAsync</code>)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>UpdateEnrollmentGradeAsync</code></strong></td>
-<td style="text-align:left"><code>int enrollmentId, double grade</code></td>
-<td style="text-align:left">הפעולה מקבלת מזהה רישום וציון חדש. היא מאתרת במסד את רשומת הרישום שהמזהה שלה תואם ל-<code>enrollmentId</code> — אם לא נמצאה רשומה כזו על הפעולה להחזיר <code>0</code>; אחרת עליה לעדכן את הציון של אותה רשומה, לשמור את השינוי במסד הנתונים ולהחזיר את מספר השורות שעודכנו.</td>
+<td style="text-align:left"><strong><code class="code-nowrap">UpdateEnrollmentGradeAsync</code></strong></td>
+<td style="text-align:left"><code class="code-wrap">int enrollmentId, double grade</code></td>
+<td style="text-align:left">הפעולה מקבלת מזהה רישום וציון חדש. היא מאתרת במסד את רשומת הרישום שהמזהה שלה תואם ל-<code class="code-nowrap">enrollmentId</code> — אם לא נמצאה רשומה כזו על הפעולה להחזיר <code class="code-nowrap">0</code>; אחרת עליה לעדכן את הציון של אותה רשומה, לשמור את השינוי במסד הנתונים ולהחזיר את מספר השורות שעודכנו.</td>
 <td style="text-align:left">דוגמה 3 (בדיקת קיום + שמירה)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>RemoveEnrollmentAsync</code></strong></td>
-<td style="text-align:left"><code>int studentId, int courseId</code></td>
-<td style="text-align:left">הפעולה מקבלת מזהה תלמיד ומזהה קורס. היא מחפשת את רשומת הרישום שמחברת בין אותו תלמיד לאותו קורס — אם נמצאה רשומה כזו עליה למחוק אותה ממסד הנתונים ולהחזיר את מספר השורות שנמחקו; אם לא נמצא רישום תואם על הפעולה להחזיר <code>0</code>.</td>
+<td style="text-align:left"><strong><code class="code-nowrap">RemoveEnrollmentAsync</code></strong></td>
+<td style="text-align:left"><code class="code-wrap">int studentId, int courseId</code></td>
+<td style="text-align:left">הפעולה מקבלת מזהה תלמיד ומזהה קורס. היא מחפשת את רשומת הרישום שמחברת בין אותו תלמיד לאותו קורס — אם נמצאה רשומה כזו עליה למחוק אותה ממסד הנתונים ולהחזיר את מספר השורות שנמחקו; אם לא נמצא רישום תואם על הפעולה להחזיר <code class="code-nowrap">0</code>.</td>
 <td style="text-align:left">דוגמה 3 (איתור לפי זוג מפתחות זרים)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>DeleteStudentAsync</code></strong></td>
-<td style="text-align:left"><code>Student student</code></td>
+<td style="text-align:left"><strong><code class="code-nowrap">DeleteStudentAsync</code></strong></td>
+<td style="text-align:left"><code class="code-wrap">Student student</code></td>
 <td style="text-align:left">הפעולה מקבלת אובייקט תלמיד למחיקה. כדי למנוע רשומות יתומות, עליה לאתר ולמחוק תחילה את כל רשומות הרישום השייכות לאותו תלמיד (מבלי למחוק את הקורסים עצמם!), ורק לאחר מכן למחוק את התלמיד עצמו ממסד הנתונים ולהחזיר את מספר השורות שנמחקו.</td>
-<td style="text-align:left">דוגמה 4 (<code>DeleteCourseAsync</code>)</td>
+<td style="text-align:left">דוגמה 4 (<code class="code-nowrap">DeleteCourseAsync</code>)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>DeleteTeacherAsync</code></strong></td>
-<td style="text-align:left"><code>Teacher teacher</code></td>
+<td style="text-align:left"><strong><code class="code-nowrap">DeleteTeacherAsync</code></strong></td>
+<td style="text-align:left"><code class="code-wrap">Teacher teacher</code></td>
 <td style="text-align:left">הפעולה מקבלת אובייקט מורה למחיקה. כדי למנוע רשומות יתומות, עליה לאתר תחילה את כל הקורסים שהמורה מלמד ולמחוק כל אחד מהם בצורה מסודרת (כך שגם רשומות הרישום של אותם קורסים ינוקו), ורק בסוף למחוק את המורה עצמו ולהחזיר את מספר השורות שנמחקו.</td>
-<td style="text-align:left">דוגמה 4 (<code>DeleteCourseAsync</code>)</td>
+<td style="text-align:left">דוגמה 4 (<code class="code-nowrap">DeleteCourseAsync</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -2292,44 +2303,44 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>SELECT ...</code></td>
+<td style="text-align:left"><code class="code-wrap">SELECT ...</code></td>
 <td style="text-align:center"><strong>6</strong></td>
-<td style="text-align:left">בוחר את העמודות הסופיות, מחשב פונקציות צבירה (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>) ומעניק כינויים (<code>AS</code>).</td>
+<td style="text-align:left">בוחר את העמודות הסופיות, מחשב פונקציות צבירה (<code class="code-nowrap">COUNT</code>, <code class="code-nowrap">SUM</code>, <code class="code-nowrap">AVG</code>) ומעניק כינויים (<code class="code-nowrap">AS</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>FROM ...</code></td>
+<td style="text-align:left"><code class="code-wrap">FROM ...</code></td>
 <td style="text-align:center"><strong>1</strong></td>
 <td style="text-align:left">טוען את טבלת הבסיס הראשונה.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>INNER / LEFT JOIN ... ON ...</code></td>
+<td style="text-align:left"><code class="code-wrap">INNER / LEFT JOIN ... ON ...</code></td>
 <td style="text-align:center"><strong>2</strong></td>
 <td style="text-align:left">מחבר שורות מטבלאות נוספות לפי מפתח משותף ויוצר <strong>טבלה וירטואלית מורחבת</strong>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>WHERE ...</code></td>
+<td style="text-align:left"><code class="code-wrap">WHERE ...</code></td>
 <td style="text-align:center"><strong>3</strong></td>
-<td style="text-align:left">מסנן <strong>שורות בודדות</strong> <em>לפני</em> הקיבוץ (אי אפשר לכתוב כאן <code>AVG</code> או <code>COUNT</code>!).</td>
+<td style="text-align:left">מסנן <strong>שורות בודדות</strong> <em>לפני</em> הקיבוץ (אי אפשר לכתוב כאן <code class="code-nowrap">AVG</code> או <code class="code-nowrap">COUNT</code>!).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>GROUP BY ...</code></td>
+<td style="text-align:left"><code class="code-wrap">GROUP BY ...</code></td>
 <td style="text-align:center"><strong>4</strong></td>
-<td style="text-align:left">מאחד שורות בעלות ערך זהה (למשל אותו <code>CourseId</code>) ל<strong>קבוצות (דליים)</strong>.</td>
+<td style="text-align:left">מאחד שורות בעלות ערך זהה (למשל אותו <code class="code-nowrap">CourseId</code>) ל<strong>קבוצות (דליים)</strong>.</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>HAVING ...</code></td>
+<td style="text-align:left"><code class="code-wrap">HAVING ...</code></td>
 <td style="text-align:center"><strong>5</strong></td>
-<td style="text-align:left">מסנן <strong>קבוצות שלמות</strong> <em>אחרי</em> הקיבוץ (כאן כן מותר <code>HAVING COUNT(e.Id) &gt;= 2</code>).</td>
+<td style="text-align:left">מסנן <strong>קבוצות שלמות</strong> <em>אחרי</em> הקיבוץ (כאן כן מותר <code class="code-wrap">HAVING COUNT(e.Id) &gt;= 2</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>ORDER BY ...</code></td>
+<td style="text-align:left"><code class="code-wrap">ORDER BY ...</code></td>
 <td style="text-align:center"><strong>7</strong></td>
-<td style="text-align:left">ממיין את השורות הסופיות (<code>ASC</code> / <code>DESC</code>).</td>
+<td style="text-align:left">ממיין את השורות הסופיות (<code class="code-nowrap">ASC</code> / <code class="code-nowrap">DESC</code>).</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>LIMIT ... OFFSET ...</code></td>
+<td style="text-align:left"><code class="code-wrap">LIMIT ... OFFSET ...</code></td>
 <td style="text-align:center"><strong>8</strong></td>
-<td style="text-align:left">חותך רק את עמוד התוצאות המבוקש (מקביל ל-<code>Take</code> ו-<code>Skip</code> ב-LINQ).</td>
+<td style="text-align:left">חותך רק את עמוד התוצאות המבוקש (מקביל ל-<code class="code-nowrap">Take</code> ו-<code class="code-nowrap">Skip</code> ב-LINQ).</td>
 </tr>
 </tbody>
 </table>
@@ -2377,11 +2388,11 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:center"><code>Id</code></th>
-<th style="text-align:center"><code>StudentId</code></th>
-<th style="text-align:center"><code>CourseId</code></th>
-<th style="text-align:center"><code>Grade</code></th>
-<th style="text-align:center"><code>IsPaid</code></th>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:center"><code class="code-nowrap">StudentId</code></th>
+<th style="text-align:center"><code class="code-nowrap">CourseId</code></th>
+<th style="text-align:center"><code class="code-nowrap">Grade</code></th>
+<th style="text-align:center"><code class="code-nowrap">IsPaid</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2412,9 +2423,9 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:center"><code>Id</code></th>
-<th style="text-align:left"><code>FirstName</code></th>
-<th style="text-align:left"><code>LastName</code></th>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">FirstName</code></th>
+<th style="text-align:left"><code class="code-nowrap">LastName</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2434,10 +2445,10 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:center"><code>Id</code></th>
-<th style="text-align:left"><code>Title</code></th>
-<th style="text-align:center"><code>Credits</code></th>
-<th style="text-align:center"><code>TeacherId</code></th>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">Title</code></th>
+<th style="text-align:center"><code class="code-nowrap">Credits</code></th>
+<th style="text-align:center"><code class="code-nowrap">TeacherId</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2459,8 +2470,8 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:center"><code>Id</code></th>
-<th style="text-align:left"><code>FullName</code></th>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">FullName</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2478,12 +2489,12 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:center"><code>e.Id</code></th>
-<th style="text-align:center"><code>s.Id</code></th>
-<th style="text-align:left"><code>s.FirstName</code></th>
-<th style="text-align:left"><code>s.LastName</code></th>
-<th style="text-align:center"><code>e.CourseId</code></th>
-<th style="text-align:center"><code>e.Grade</code></th>
+<th style="text-align:center"><code class="code-nowrap">e.Id</code></th>
+<th style="text-align:center"><code class="code-nowrap">s.Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">s.FirstName</code></th>
+<th style="text-align:left"><code class="code-nowrap">s.LastName</code></th>
+<th style="text-align:center"><code class="code-nowrap">e.CourseId</code></th>
+<th style="text-align:center"><code class="code-nowrap">e.Grade</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2518,11 +2529,11 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:left"><code>s.FirstName</code></th>
-<th style="text-align:left"><code>c.Title</code></th>
-<th style="text-align:center"><code>c.Credits</code></th>
-<th style="text-align:center"><code>c.TeacherId</code></th>
-<th style="text-align:center"><code>e.Grade</code></th>
+<th style="text-align:left"><code class="code-nowrap">s.FirstName</code></th>
+<th style="text-align:left"><code class="code-nowrap">c.Title</code></th>
+<th style="text-align:center"><code class="code-nowrap">c.Credits</code></th>
+<th style="text-align:center"><code class="code-nowrap">c.TeacherId</code></th>
+<th style="text-align:center"><code class="code-nowrap">e.Grade</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2558,11 +2569,11 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:left"><code>s.FirstName</code></th>
-<th style="text-align:left"><code>c.Title</code></th>
-<th style="text-align:center"><code>c.Credits</code></th>
-<th style="text-align:left"><code>t.FullName</code></th>
-<th style="text-align:center"><code>e.Grade</code></th>
+<th style="text-align:left"><code class="code-nowrap">s.FirstName</code></th>
+<th style="text-align:left"><code class="code-nowrap">c.Title</code></th>
+<th style="text-align:center"><code class="code-nowrap">c.Credits</code></th>
+<th style="text-align:left"><code class="code-nowrap">t.FullName</code></th>
+<th style="text-align:center"><code class="code-nowrap">e.Grade</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2577,7 +2588,7 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <td style="text-align:left">נועם</td>
 <td style="text-align:left">סדנת בחירה</td>
 <td style="text-align:center">2</td>
-<td style="text-align:left"><code>NULL</code> ➡️ <code>'לא הוקצה מורה'</code></td>
+<td style="text-align:left"><code class="code-nowrap">NULL</code> ➡️ <code class="code-wrap">'לא הוקצה מורה'</code></td>
 <td style="text-align:center">88</td>
 </tr>
 <tr>
@@ -2650,11 +2661,11 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <table>
 <thead>
 <tr>
-<th style="text-align:center"><code>c.Id</code></th>
-<th style="text-align:left"><code>c.Title</code></th>
-<th style="text-align:left"><code>t.FullName</code></th>
-<th style="text-align:center"><code>e.Id</code></th>
-<th style="text-align:center"><code>e.Grade</code></th>
+<th style="text-align:center"><code class="code-nowrap">c.Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">c.Title</code></th>
+<th style="text-align:left"><code class="code-nowrap">t.FullName</code></th>
+<th style="text-align:center"><code class="code-nowrap">e.Id</code></th>
+<th style="text-align:center"><code class="code-nowrap">e.Grade</code></th>
 </tr>
 </thead>
 <tbody>
@@ -2676,8 +2687,8 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <td style="text-align:center">104</td>
 <td style="text-align:left">רובוטיקה <em>(אין עדיין נרשמים)</em></td>
 <td style="text-align:left">דוד כהן</td>
-<td style="text-align:center"><strong><code>NULL</code></strong></td>
-<td style="text-align:center"><strong><code>NULL</code></strong></td>
+<td style="text-align:center"><strong><code class="code-nowrap">NULL</code></strong></td>
+<td style="text-align:center"><strong><code class="code-nowrap">NULL</code></strong></td>
 </tr>
 </tbody>
 </table>
@@ -2781,24 +2792,24 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>AddSingleton&lt;TInterface, TImpl&gt;()</code></strong></td>
+<td style="text-align:left"><strong><code class="code-wrap">AddSingleton&lt;TInterface, TImpl&gt;()</code></strong></td>
 <td style="text-align:left"><strong>מופע אחד יחיד</strong> לכל חיי האפליקציה.</td>
-<td style="text-align:left">✅ <strong><code>IDatabaseService</code> ➡️ <code>DatabaseService</code></strong> — חיבור אסינכרוני מנוהל אחד משותף לכל המסכים!</td>
+<td style="text-align:left">✅ <strong><code class="code-nowrap">IDatabaseService</code> ➡️ <code class="code-nowrap">DatabaseService</code></strong> — חיבור אסינכרוני מנוהל אחד משותף לכל המסכים!</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>AddTransient&lt;T&gt;()</code></strong></td>
+<td style="text-align:left"><strong><code class="code-nowrap">AddTransient&lt;T&gt;()</code></strong></td>
 <td style="text-align:left"><strong>מופע חדש</strong> בכל בקשה/ניווט.</td>
-<td style="text-align:left">✅ <strong>ViewModels ו-Pages</strong> (<code>TeachersViewModel</code>, <code>TeachersPage</code> וכו').</td>
+<td style="text-align:left">✅ <strong>ViewModels ו-Pages</strong> (<code class="code-nowrap">TeachersViewModel</code>, <code class="code-nowrap">TeachersPage</code> וכו').</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>AddScoped&lt;T&gt;()</code></strong></td>
+<td style="text-align:left"><strong><code class="code-nowrap">AddScoped&lt;T&gt;()</code></strong></td>
 <td style="text-align:left">מופע אחד לכל היקף בקשה.</td>
 <td style="text-align:left">נפוץ בעיקר בשרתי Web, פחות ב-MAUI.</td>
 </tr>
 </tbody>
 </table>
 <h3>✍️ משימה 5.0 — רישום שירות המסד ב-<code>PlayWithSQLITE/MauiProgram.cs</code>:</h3>
-<p>פתחו את <code>MauiProgram.cs</code> והוסיפו במקום המסומן <code>TODO (Student - שלב 5)</code> את השורה:</p>
+<p>פתחו את <code>MauiProgram.cs</code> (שימו לב שהמסכים וה-ViewModels כבר מסודרים ורשומים בצורה נקייה בפעולות העזר <code>RegisterViews()</code> ו-<code>RegisterViewModels()</code>!) והוסיפו במקום המסומן <code>TODO (Student - שלב 5)</code> את השורה:</p>
 <pre><code class="language-csharp"><div class="code-block" dir="ltr"><div class="code-header"><span class="code-lang">CSHARP</span></div><pre class="highlight"><code><span class="n">builder</span><span class="p">.</span><span class="n">Services</span><span class="p">.</span><span class="n">AddSingleton</span><span class="o">&lt;</span><span class="n">IDatabaseService</span><span class="p">,</span><span class="w"> </span><span class="n">DatabaseService</span><span class="o">&gt;</span><span class="p">();</span>
 </code></pre></div></code></pre>
 <p><strong>בדיקה עצמית:</strong> הריצו את הפרויקט (Build &amp; Run ב-Visual Studio או ב-Rider) — אם השורה חסרה, MAUI יזרוק שגיאה <code>Unable to resolve service for type 'IDatabaseService'</code>. לאחר ההוספה האפליקציה עולה חלק!</p>
@@ -2956,23 +2967,23 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <thead>
 <tr>
 <th style="text-align:left">פקודה</th>
-<th style="text-align:left">תנאי <code>CanExecute</code></th>
+<th style="text-align:left">תנאי <code class="code-nowrap">CanExecute</code></th>
 <th style="text-align:left">מתי התנאי משתנה?</th>
-<th style="text-align:left">באילו Setters חובה לקרוא ל-<code>ChangeCanExecute()</code>?</th>
+<th style="text-align:left">באילו Setters חובה לקרוא ל-<code class="code-nowrap">ChangeCanExecute()</code>?</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>NextPageCommand</code></strong></td>
-<td style="text-align:left"><code>() =&gt; CurrentPage &lt; TotalPages</code></td>
+<td style="text-align:left"><strong><code class="code-nowrap">NextPageCommand</code></strong></td>
+<td style="text-align:left"><code class="code-wrap">() =&gt; CurrentPage &lt; TotalPages</code></td>
 <td style="text-align:left">כשהעמוד משתנה <strong>או</strong> כשמספר התלמידים הכולל משתנה (הוספה/מחיקה)</td>
-<td style="text-align:left">ב-Setter של <strong><code>CurrentPage</code></strong> וב-Setter של <strong><code>TotalStudents</code></strong>!</td>
+<td style="text-align:left">ב-Setter של <strong><code class="code-nowrap">CurrentPage</code></strong> וב-Setter של <strong><code class="code-nowrap">TotalStudents</code></strong>!</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>PrevPageCommand</code></strong></td>
-<td style="text-align:left"><code>() =&gt; CurrentPage &gt; 1</code></td>
+<td style="text-align:left"><strong><code class="code-nowrap">PrevPageCommand</code></strong></td>
+<td style="text-align:left"><code class="code-wrap">() =&gt; CurrentPage &gt; 1</code></td>
 <td style="text-align:left">כשהעמוד משתנה <strong>או</strong> כשהטבלה מתרוקנת</td>
-<td style="text-align:left">ב-Setter של <strong><code>CurrentPage</code></strong> וב-Setter של <strong><code>TotalStudents</code></strong>!</td>
+<td style="text-align:left">ב-Setter של <strong><code class="code-nowrap">CurrentPage</code></strong> וב-Setter של <strong><code class="code-nowrap">TotalStudents</code></strong>!</td>
 </tr>
 </tbody>
 </table>

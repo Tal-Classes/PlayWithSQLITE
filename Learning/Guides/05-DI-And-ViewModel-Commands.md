@@ -25,7 +25,7 @@
 | **`AddScoped<T>()`** | מופע אחד לכל היקף בקשה. | נפוץ בעיקר בשרתי Web, פחות ב-MAUI. |
 
 ### ✍️ משימה 5.0 — רישום שירות המסד ב-`PlayWithSQLITE/MauiProgram.cs`:
-פתחו את `MauiProgram.cs` והוסיפו במקום המסומן `TODO (Student - שלב 5)` את השורה:
+פתחו את `MauiProgram.cs` (שימו לב שהמסכים וה-ViewModels כבר מסודרים ורשומים בצורה נקייה בפעולות העזר `RegisterViews()` ו-`RegisterViewModels()`!) והוסיפו במקום המסומן `TODO (Student - שלב 5)` את השורה:
 ```csharp
 builder.Services.AddSingleton<IDatabaseService, DatabaseService>();
 ```

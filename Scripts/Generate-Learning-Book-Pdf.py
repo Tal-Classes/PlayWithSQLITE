@@ -13,6 +13,7 @@ Usage:
 import os
 import sys
 import re
+import html
 import base64
 import shutil
 import argparse
@@ -173,6 +174,21 @@ def embed_images(html_text: str, base_dir: Path, learning_dir: Path, missing_ima
 
     return re.sub(r'<img\s+src="([^"]+)"\s+alt="([^"]*)"', replace_img, html_text)
 
+def protect_table_identifiers(html_text: str) -> str:
+    """Prevents table names, property names, attributes, and method identifiers inside HTML tables from wrapping or breaking mid-word."""
+    def style_code(m):
+        inner = m.group(1)
+        plain = html.unescape(re.sub(r'<[^>]+>', '', inner)).strip()
+        if " " not in plain and len(plain) <= 32:
+            return f'<code class="code-nowrap">{inner}</code>'
+        return f'<code class="code-wrap">{inner}</code>'
+
+    def process_table(tm):
+        return re.sub(r'<code>(.*?)</code>', style_code, tm.group(0), flags=re.DOTALL)
+
+    return re.sub(r'<table>.*?</table>', process_table, html_text, flags=re.DOTALL)
+
+
 def rewrite_book_links(html_text: str, embedded_guide_stems: set[str]) -> str:
     """Turns links to embedded guides into internal #guide-<stem> jumps and external Docs PDFs into relative sentinel URIs."""
     def replace_href(match):
@@ -250,6 +266,7 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
     html_body = md.render(combined_md)
     html_body = transform_callouts(html_body)
     html_body = embed_images(html_body, learning_dir, learning_dir, missing_images)
+    html_body = protect_table_identifiers(html_body)
     html_body = rewrite_book_links(html_body, embedded_guide_stems or set())
 
     formatter = HtmlFormatter(style="default")
@@ -548,7 +565,7 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
       width: 100%;
       border-collapse: collapse;
       margin: 14px 0;
-      font-size: 8.5pt;
+      font-size: 8.1pt;
       break-inside: auto;
       page-break-inside: auto;
     }}
@@ -563,19 +580,20 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
     }}
 
     th, td {{
-      padding: 6px 7px;
+      padding: 5px 6px;
       border: 1px solid var(--border);
       text-align: right;
       vertical-align: top;
-      word-break: break-word;
-      overflow-wrap: anywhere;
+      word-break: normal;
+      overflow-wrap: normal;
+      hyphens: none;
     }}
 
     th {{
       background: #f1f5f9;
       font-weight: 700;
       color: #0f172a;
-      font-size: 8.5pt;
+      font-size: 8.1pt;
       white-space: normal;
     }}
 
@@ -585,9 +603,19 @@ def generate_html_document(combined_md: str, project_info: dict, learning_dir: P
 
     table code {{
       font-size: 7.5pt;
-      padding: 1px 3px;
-      word-break: break-word;
+      padding: 1px 4px;
+    }}
+
+    table code.code-nowrap {{
+      white-space: nowrap;
+      display: inline-block;
+    }}
+
+    table code.code-wrap {{
+      font-size: 7.2pt;
       white-space: normal;
+      overflow-wrap: break-word;
+      word-break: normal;
     }}
 
     /* Callouts / Alerts */

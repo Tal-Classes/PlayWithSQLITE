@@ -74,7 +74,7 @@ public static class Constants
 פתחו את `PlayWithSQLITE/Services/DatabaseService.cs`. נבנה כעת את השלד המרכזי וננתח **כל שורה**:
 
 ### צעד 3.1 — שדה החיבור והבנאים (Constructors)
-הוסיפו `using SQLite;` בראש הקובץ, הגדירו את שדה החיבור האסינכרוני ועדכנו את הבנאי להשתמש ב-`Constants.DatabasePath`:
+הוסיפו `using SQLite;` בראש הקובץ והגדירו את שדה החיבור האסינכרוני (שימו לב שהבנאי כבר לוקח את הנתיב ישירות מ-`Constants.DatabasePath`!):
 ```csharp
 private SQLiteAsyncConnection? _database; // ? מציין שלפני הפנייה הראשונה החיבור עדיין null
 private readonly string _dbPath;
