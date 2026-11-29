@@ -1972,6 +1972,37 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_database</span><span class="o">!</span><span class="p">.</span><span class="n">DeleteAsync</span><span class="p">(</span><span class="n">teacher</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div></code></pre>
+<p><strong>דוגמת תוצאת השליפה של <code>GetTeachersAsync()</code> (ממוין א-ב לפי <code>FullName</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">FullName</code></th>
+<th style="text-align:left"><code class="code-nowrap">Email</code></th>
+<th style="text-align:left"><code class="code-nowrap">Department</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left">דוד כהן</td>
+<td style="text-align:left"><code class="code-nowrap">david@school.org</code></td>
+<td style="text-align:left">פיזיקה</td>
+</tr>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">ישראל ישראלי</td>
+<td style="text-align:left"><code class="code-nowrap">israel@school.org</code></td>
+<td style="text-align:left">מדעי המחשב</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left">שרה לוי</td>
+<td style="text-align:left"><code class="code-nowrap">sara@school.org</code></td>
+<td style="text-align:left">מתמטיקה</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2>חלק 4: ✍️ משימתכם המעשית בשלב 2 (יישום עצמאי עבור <code>Course</code> ו-<code>Student</code>)</h2>
 <p>לאחר שהשלמתם את <code>Constants.cs</code>, את <code>InitDBAsync()</code>, הזריעה ו-4 פעולות המורים (לפי חלקים 1–3 למעלה), <strong>ממשו בעצמכם</strong> את הפעולות המקבילות עבור <code>Course</code> ו-<code>Student</code> בתוך <code>DatabaseService.cs</code>:</p>
@@ -2028,6 +2059,60 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <td style="text-align:left"><code class="code-wrap">DeleteStudentAsync(Student student)</code></td>
 <td style="text-align:left"><code class="code-wrap">Student student</code></td>
 <td style="text-align:left">למחוק את התלמיד עם <code class="code-nowrap">DeleteAsync(student)</code> ולהחזיר <code class="code-nowrap">int</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>דוגמאות לתוצאות השליפה הצפויות (עמודות ו-2 שורות לדוגמה מתוך נתוני הזריעה):</strong></p>
+<p><em><code>GetCoursesAsync()</code> (ממוין לפי <code>Title</code>, לפני טעינת קשרים של שלב 3):</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">Title</code></th>
+<th style="text-align:center"><code class="code-nowrap">Credits</code></th>
+<th style="text-align:center"><code class="code-nowrap">TeacherId</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left">חדו&quot;א לתלמידי מדעי המחשב</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left">מבני נתונים ואלגוריתמים</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">1</td>
+</tr>
+</tbody>
+</table>
+<p><em><code>GetStudentsAsync()</code> (ממוין לפי <code>LastName</code> ואז <code>FirstName</code>):</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">FirstName</code></th>
+<th style="text-align:left"><code class="code-nowrap">LastName</code></th>
+<th style="text-align:left"><code class="code-nowrap">Email</code></th>
+<th style="text-align:center"><code class="code-nowrap">GradeLevel</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">נועם</td>
+<td style="text-align:left">אברהם</td>
+<td style="text-align:left"><code class="code-nowrap">noam@students.org</code></td>
+<td style="text-align:center">11</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left">אורי</td>
+<td style="text-align:left">אלון</td>
+<td style="text-align:left"><code class="code-nowrap">ori@students.org</code></td>
+<td style="text-align:center">10</td>
 </tr>
 </tbody>
 </table>
@@ -2155,6 +2240,37 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="n">_database</span><span class="o">!</span><span class="p">.</span><span class="n">Table</span><span class="o">&lt;</span><span class="n">Course</span><span class="o">&gt;</span><span class="p">().</span><span class="n">OrderBy</span><span class="p">(</span><span class="n">c</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">c</span><span class="p">.</span><span class="n">Title</span><span class="p">).</span><span class="n">ToListAsync</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div></code></pre>
+<p><strong>דוגמת תוצאת השליפה כאשר <code>includeRelations == true</code> (2 קורסים לדוגמה — שימו לב שמאפייני הניווט מאוכלסים!):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">Title</code></th>
+<th style="text-align:center"><code class="code-nowrap">Credits</code></th>
+<th style="text-align:center"><code class="code-nowrap">TeacherId</code></th>
+<th style="text-align:left"><code class="code-nowrap">Teacher.FullName</code> <em>(טעון אוטומטית!)</em></th>
+<th style="text-align:center"><code class="code-nowrap">Students.Count</code> <em>(טעון אוטומטית!)</em></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left">מבני נתונים ואלגוריתמים</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">ישראל ישראלי</td>
+<td style="text-align:center">2 <em>(נועם, תמר)</em></td>
+</tr>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">תכנות ב-C# ו-MAUI</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">ישראל ישראלי</td>
+<td style="text-align:center">4 <em>(נועם, מאיה, יונתן, רוני)</em></td>
+</tr>
+</tbody>
+</table>
 <h3>דוגמה 3 — קשר <code>M:N</code> עם <strong>מניעת כפילות רישום</strong>: <code>EnrollStudentAsync</code></h3>
 <ul>
 <li><strong>מה הפעולה מקבלת?</strong> <code>int studentId</code>, <code>int courseId</code>, וציון אופציונלי <code>double? grade = null</code>.</li>
@@ -2270,6 +2386,49 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <td style="text-align:left"><code class="code-wrap">Teacher teacher</code></td>
 <td style="text-align:left">הפעולה מקבלת אובייקט מורה למחיקה. כדי למנוע רשומות יתומות, עליה לאתר תחילה את כל הקורסים שהמורה מלמד ולמחוק כל אחד מהם בצורה מסודרת (כך שגם רשומות הרישום של אותם קורסים ינוקו), ורק בסוף למחוק את המורה עצמו ולהחזיר את מספר השורות שנמחקו.</td>
 <td style="text-align:left">דוגמה 4 (<code class="code-nowrap">DeleteCourseAsync</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>דוגמת תוצאת שליפה צפויה עבור <code>GetEnrollmentsAsync()</code> (3 שורות לדוגמה מתוך הרישומים):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:center"><code class="code-nowrap">StudentId</code></th>
+<th style="text-align:left"><code class="code-nowrap">Student.FullName</code></th>
+<th style="text-align:center"><code class="code-nowrap">CourseId</code></th>
+<th style="text-align:left"><code class="code-nowrap">Course.Title</code></th>
+<th style="text-align:center"><code class="code-nowrap">Grade</code></th>
+<th style="text-align:center"><code class="code-nowrap">IsPaid</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">נועם אברהם</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">תכנות ב-C# ו-MAUI</td>
+<td style="text-align:center">95</td>
+<td style="text-align:center">true</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:center">1</td>
+<td style="text-align:left">נועם אברהם</td>
+<td style="text-align:center">2</td>
+<td style="text-align:left">מבני נתונים ואלגוריתמים</td>
+<td style="text-align:center">88</td>
+<td style="text-align:center">true</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:center">3</td>
+<td style="text-align:left">יונתן מזרחי</td>
+<td style="text-align:center">4</td>
+<td style="text-align:left">מכניקה קלאסית וחשמל</td>
+<td style="text-align:center">91</td>
+<td style="text-align:center">false</td>
 </tr>
 </tbody>
 </table>
@@ -2725,11 +2884,72 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <ul>
 <li><strong>היעד:</strong> טבלה עם 2 עמודות (<code>GradeLevel</code>, <code>StudentCount</code>) — שורה אחת לכל שכבה (<code>10</code>, <code>11</code>, <code>12</code>).</li>
 <li><strong>השאילתה:</strong> <code>SELECT GradeLevel, COUNT(Id) AS StudentCount FROM Students GROUP BY GradeLevel ORDER BY GradeLevel;</code> מופעלת עם <code>QueryAsync&lt;GradeLevelCount&gt;(query)</code>.</li>
+<li><strong>דוגמת תוצאת השליפה (ממופה ל-<code>GradeLevelCount</code>):</strong></li>
 </ul>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">GradeLevel</code></th>
+<th style="text-align:center"><code class="code-nowrap">StudentCount</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td style="text-align:center">2</td>
+</tr>
+</tbody>
+</table>
 <h3>ב. חישוב סך נקודות זכות לתלמיד (<code>GetTotalCreditsForStudentAsync</code>) — ערך סקלרי בודד (<code>SUM</code>)</h3>
 <ul>
-<li><strong>היעד:</strong> מספר שלם אחד (<code>int</code>), למשל <code>9</code> (5 נ&quot;ז + 4 נ&quot;ז).</li>
+<li><strong>היעד:</strong> מספר שלם אחד (<code>int</code>) המסכם את נקודות הזכות של כל הקורסים שאליהם התלמיד רשום.</li>
 <li><strong>השלבים:</strong> <code>FROM Enrollments e</code> ➡️ <code>INNER JOIN Courses c ON e.CourseId = c.Id</code> ➡️ <code>WHERE e.StudentId = ?</code> ➡️ <code>SELECT IFNULL(SUM(c.Credits), 0)</code>.</li>
+<li><strong>דוגמה עבור <code>studentId = 1</code> (נועם אברהם):</strong></li>
+</ul>
+<p><em>שורות הביניים אחרי ה-<code>JOIN</code> וה-<code>WHERE</code>:</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">e.StudentId</code></th>
+<th style="text-align:left"><code class="code-nowrap">c.Title</code></th>
+<th style="text-align:center"><code class="code-nowrap">c.Credits</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">תכנות ב-C# ו-MAUI</td>
+<td style="text-align:center">5</td>
+</tr>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">מבני נתונים ואלגוריתמים</td>
+<td style="text-align:center">4</td>
+</tr>
+</tbody>
+</table>
+<p><em>תוצאת השליפה הסקלרית הסופית (<code>ExecuteScalarAsync&lt;int&gt;</code>):</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-wrap">IFNULL(SUM(c.Credits), 0)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>9</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
 <li><strong>איך מריצים ב-C#?</strong> כשרוצים לקבל <strong>ערך בודד אחד</strong> (לא רשימה!), משתמשים ב-<strong><code>await _database!.ExecuteScalarAsync&lt;int&gt;(query, studentId)</code></strong>!</li>
 </ul>
 <h3>ג. דפדוף (<code>Pagination</code>) באמצעות <code>OrderBy</code>, <code>Skip</code> ו-<code>Take</code></h3>
@@ -2745,16 +2965,241 @@ git<span class="w"> </span>checkout<span class="w"> </span>main
 <span class="w">        </span><span class="p">.</span><span class="n">ToListAsync</span><span class="p">();</span>
 <span class="p">}</span>
 </code></pre></div></code></pre>
+<p><strong>דוגמת תוצאת שליפה עם 6 תלמידים וגודל עמוד <code>take = 3</code> (ממוין לפי <code>LastName</code>, <code>FirstName</code>):</strong></p>
+<p><em>עמוד 1 — קריאה ל-<code>GetStudentsAsync(skip: 0, take: 3)</code>:</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">FirstName</code></th>
+<th style="text-align:left"><code class="code-nowrap">LastName</code></th>
+<th style="text-align:center"><code class="code-nowrap">GradeLevel</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">נועם</td>
+<td style="text-align:left">אברהם</td>
+<td style="text-align:center">11</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left">אורי</td>
+<td style="text-align:left">אלון</td>
+<td style="text-align:center">10</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:left">תמר</td>
+<td style="text-align:left">גבאי</td>
+<td style="text-align:center">12</td>
+</tr>
+</tbody>
+</table>
+<p><em>עמוד 2 — קריאה ל-<code>GetStudentsAsync(skip: 3, take: 3)</code>:</em></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">FirstName</code></th>
+<th style="text-align:left"><code class="code-nowrap">LastName</code></th>
+<th style="text-align:center"><code class="code-nowrap">GradeLevel</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left">יונתן</td>
+<td style="text-align:left">מזרחי</td>
+<td style="text-align:center">12</td>
+</tr>
+<tr>
+<td style="text-align:center">6</td>
+<td style="text-align:left">רוני</td>
+<td style="text-align:left">פרץ</td>
+<td style="text-align:center">10</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left">מאיה</td>
+<td style="text-align:left">שלום</td>
+<td style="text-align:center">11</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2>5. ✍️ משימתכם המעשית בשלב 4</h2>
-<p>פתחו את <code>DatabaseService.cs</code> והשלימו את 5 המתודות הבאות:</p>
-<ol>
-<li>הוסיפו <code>.Skip(skip).Take(take)</code> לתוך <code>GetStudentsAsync</code>.</li>
-<li>ממשו את <code>GetCourseGradeSummariesAsync()</code> עם <code>QueryAsync&lt;CourseGradeSummary&gt;</code>.</li>
-<li>ממשו את <code>GetStudentTranscriptAsync(int studentId)</code> עם <code>QueryAsync&lt;StudentTranscriptItem&gt;</code>.</li>
-<li>ממשו את <code>GetStudentDistributionByGradeLevelAsync()</code> עם <code>QueryAsync&lt;GradeLevelCount&gt;</code>.</li>
-<li>ממשו את <code>GetTotalCreditsForStudentAsync(int studentId)</code> עם <code>ExecuteScalarAsync&lt;int&gt;</code>.</li>
-</ol>
+<h2>5. ✍️ משימתכם המעשית בשלב 4 (כולל דוגמת פלט צפוי לכל משימה)</h2>
+<p>פתחו את <code>DatabaseService.cs</code> והשלימו את 5 המתודות הבאות. מתחת לכל משימה מופיעה <strong>דוגמה חלקית של העמודות והנתונים</strong> שצריכים לחזור על בסיס נתוני הזריעה (<code>SeedSampleDataAsync</code>) כדי שתוכלו לוודא את שמות העמודות (<code>AS</code>) ואת הערכים:</p>
+<h3>משימה 1 — <code>GetStudentsAsync(int skip = 0, int take = 20)</code> (דפדוף <code>Skip</code>/<code>Take</code>)</h3>
+<p>הוסיפו <code>.Skip(skip).Take(take)</code> לאחר ה-<code>OrderBy</code> וה-<code>ThenBy</code>.<br />
+<strong>דוגמת תוצאת שליפה (<code>skip = 0, take = 2</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">Id</code></th>
+<th style="text-align:left"><code class="code-nowrap">FirstName</code></th>
+<th style="text-align:left"><code class="code-nowrap">LastName</code></th>
+<th style="text-align:left"><code class="code-nowrap">Email</code></th>
+<th style="text-align:center"><code class="code-nowrap">GradeLevel</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">נועם</td>
+<td style="text-align:left">אברהם</td>
+<td style="text-align:left"><code class="code-nowrap">noam@students.org</code></td>
+<td style="text-align:center">11</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:left">אורי</td>
+<td style="text-align:left">אלון</td>
+<td style="text-align:left"><code class="code-nowrap">ori@students.org</code></td>
+<td style="text-align:center">10</td>
+</tr>
+</tbody>
+</table>
+<h3>משימה 2 — <code>GetCourseGradeSummariesAsync()</code> (<code>LEFT JOIN</code> + <code>GROUP BY</code> + אגרגציות)</h3>
+<p>ממשו עם <code>QueryAsync&lt;CourseGradeSummary&gt;</code>. שימו לב שהכינויים (<code>AS</code>) חייבים להתאים בדיוק לשמות העמודות בטבלה למטה!<br />
+<strong>דוגמת תוצאת שליפה (3 שורות מתוך 4 הקורסים, ממוין לפי <code>CourseTitle</code>):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">CourseId</code></th>
+<th style="text-align:left"><code class="code-nowrap">CourseTitle</code></th>
+<th style="text-align:left"><code class="code-nowrap">TeacherName</code></th>
+<th style="text-align:center"><code class="code-nowrap">StudentCount</code></th>
+<th style="text-align:center"><code class="code-nowrap">AverageGrade</code></th>
+<th style="text-align:center"><code class="code-nowrap">MaxGrade</code></th>
+<th style="text-align:center"><code class="code-nowrap">MinGrade</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:left">חדו&quot;א לתלמידי מדעי המחשב</td>
+<td style="text-align:left">שרה לוי</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">89.5</td>
+<td style="text-align:center">94.0</td>
+<td style="text-align:center">85.0</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:left">מבני נתונים ואלגוריתמים</td>
+<td style="text-align:left">ישראל ישראלי</td>
+<td style="text-align:center">2</td>
+<td style="text-align:center">92.5</td>
+<td style="text-align:center">97.0</td>
+<td style="text-align:center">88.0</td>
+</tr>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">תכנות ב-C# ו-MAUI</td>
+<td style="text-align:left">ישראל ישראלי</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">88.5</td>
+<td style="text-align:center">95.0</td>
+<td style="text-align:center">78.0</td>
+</tr>
+</tbody>
+</table>
+<h3>משימה 3 — <code>GetStudentTranscriptAsync(int studentId)</code> (<code>JOIN</code> מרובה-טבלאות + <code>WHERE</code>)</h3>
+<p>ממשו עם <code>QueryAsync&lt;StudentTranscriptItem&gt;</code> והעבירו את <code>studentId</code> כפרמטר (<code>?</code>).<br />
+<strong>דוגמת תוצאת שליפה עבור <code>studentId = 1</code> (נועם אברהם):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">StudentId</code></th>
+<th style="text-align:left"><code class="code-nowrap">StudentName</code></th>
+<th style="text-align:left"><code class="code-nowrap">CourseTitle</code></th>
+<th style="text-align:center"><code class="code-nowrap">Credits</code></th>
+<th style="text-align:left"><code class="code-nowrap">TeacherName</code></th>
+<th style="text-align:center"><code class="code-nowrap">Grade</code></th>
+<th style="text-align:center"><code class="code-nowrap">IsPaid</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">נועם אברהם</td>
+<td style="text-align:left">מבני נתונים ואלגוריתמים</td>
+<td style="text-align:center">4</td>
+<td style="text-align:left">ישראל ישראלי</td>
+<td style="text-align:center">88</td>
+<td style="text-align:center">true</td>
+</tr>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:left">נועם אברהם</td>
+<td style="text-align:left">תכנות ב-C# ו-MAUI</td>
+<td style="text-align:center">5</td>
+<td style="text-align:left">ישראל ישראלי</td>
+<td style="text-align:center">95</td>
+<td style="text-align:center">true</td>
+</tr>
+</tbody>
+</table>
+<h3>משימה 4 — <code>GetStudentDistributionByGradeLevelAsync()</code> (<code>GROUP BY</code> + <code>COUNT</code>)</h3>
+<p>ממשו עם <code>QueryAsync&lt;GradeLevelCount&gt;</code>.<br />
+<strong>דוגמת תוצאת שליפה (שורה לכל שכבה):</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center"><code class="code-nowrap">GradeLevel</code></th>
+<th style="text-align:center"><code class="code-nowrap">StudentCount</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center">11</td>
+<td style="text-align:center">2</td>
+</tr>
+<tr>
+<td style="text-align:center">12</td>
+<td style="text-align:center">2</td>
+</tr>
+</tbody>
+</table>
+<h3>משימה 5 — <code>GetTotalCreditsForStudentAsync(int studentId)</code> (<code>SUM</code> סקלרי)</h3>
+<p>ממשו עם <code>ExecuteScalarAsync&lt;int&gt;</code> והחזירו <code>0</code> כאשר לתלמיד אין רישומים (<code>IFNULL</code>).<br />
+<strong>דוגמת תוצאות שליפה לפי <code>studentId</code>:</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">קלט (<code class="code-nowrap">studentId</code>)</th>
+<th style="text-align:left">שם התלמיד</th>
+<th style="text-align:center">ערך מוחזר (<code class="code-nowrap">int</code>)</th>
+<th style="text-align:left">פירוט</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><code class="code-nowrap">1</code></td>
+<td style="text-align:left">נועם אברהם</td>
+<td style="text-align:center"><strong>9</strong></td>
+<td style="text-align:left">5 נ&quot;ז (C#) + 4 נ&quot;ז (מבני נתונים)</td>
+</tr>
+<tr>
+<td style="text-align:center"><code class="code-nowrap">5</code></td>
+<td style="text-align:left">אורי אלון</td>
+<td style="text-align:center"><strong>3</strong></td>
+<td style="text-align:left">3 נ&quot;ז (מכניקה קלאסית וחשמל)</td>
+</tr>
+<tr>
+<td style="text-align:center"><code class="code-nowrap">999</code></td>
+<td style="text-align:left"><em>(לא קיים / ללא רישומים)</em></td>
+<td style="text-align:center"><strong>0</strong></td>
+<td style="text-align:left">בזכות <code class="code-wrap">IFNULL(SUM(...), 0)</code></td>
+</tr>
+</tbody>
+</table>
 <h3>✅ בדיקה עצמית בסיום שלב 4:</h3>
 <ul>
 <li>הסירו את כל ה-<code>Skip = &quot;...&quot;</code> שנותרו ב-<code>DatabaseServiceTests.cs</code> והריצו את הבדיקות (ראו <a href="#guide-00b-How-To-Run-Tests">00b-How-To-Run-Tests.pdf</a>).</li>

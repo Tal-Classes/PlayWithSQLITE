@@ -226,6 +226,14 @@ public async Task<int> DeleteTeacherAsync(Teacher teacher)
 }
 ```
 
+**דוגמת תוצאת השליפה של `GetTeachersAsync()` (ממוין א-ב לפי `FullName`):**
+
+| `Id` | `FullName` | `Email` | `Department` |
+| :---: | :--- | :--- | :--- |
+| 3 | דוד כהן | `david@school.org` | פיזיקה |
+| 1 | ישראל ישראלי | `israel@school.org` | מדעי המחשב |
+| 2 | שרה לוי | `sara@school.org` | מתמטיקה |
+
 ---
 
 ## חלק 4: ✍️ משימתכם המעשית בשלב 2 (יישום עצמאי עבור `Course` ו-`Student`)
@@ -243,6 +251,20 @@ public async Task<int> DeleteTeacherAsync(Teacher teacher)
 | `GetStudentByIdAsync(int id, bool includeCourses = false)` | `int id` | לשלוף תלמיד בודד לפי `s => s.Id == id` בעזרת `FirstOrDefaultAsync`. |
 | `SaveStudentAsync(Student student)` | `Student student` | דפוס Upsert: אם `student.Id != 0` ➡️ `UpdateAsync`, אחרת `InsertAsync`. |
 | `DeleteStudentAsync(Student student)` | `Student student` | למחוק את התלמיד עם `DeleteAsync(student)` ולהחזיר `int`. |
+
+**דוגמאות לתוצאות השליפה הצפויות (עמודות ו-2 שורות לדוגמה מתוך נתוני הזריעה):**
+
+*`GetCoursesAsync()` (ממוין לפי `Title`, לפני טעינת קשרים של שלב 3):*
+| `Id` | `Title` | `Credits` | `TeacherId` |
+| :---: | :--- | :---: | :---: |
+| 3 | חדו"א לתלמידי מדעי המחשב | 4 | 2 |
+| 2 | מבני נתונים ואלגוריתמים | 4 | 1 |
+
+*`GetStudentsAsync()` (ממוין לפי `LastName` ואז `FirstName`):*
+| `Id` | `FirstName` | `LastName` | `Email` | `GradeLevel` |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | נועם | אברהם | `noam@students.org` | 11 |
+| 5 | אורי | אלון | `ori@students.org` | 10 |
 
 ### ✅ בדיקה עצמית בסיום שלב 2 (בדיקת יחידה ראשונה!):
 1. היעזרו במדריך [00b-How-To-Run-Tests.pdf](./00b-How-To-Run-Tests.pdf).

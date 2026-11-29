@@ -169,10 +169,30 @@ ORDER BY c.Title;
 ### א. התפלגות תלמידים לפי שכבה (`GetStudentDistributionByGradeLevelAsync`)
 - **היעד:** טבלה עם 2 עמודות (`GradeLevel`, `StudentCount`) — שורה אחת לכל שכבה (`10`, `11`, `12`).
 - **השאילתה:** `SELECT GradeLevel, COUNT(Id) AS StudentCount FROM Students GROUP BY GradeLevel ORDER BY GradeLevel;` מופעלת עם `QueryAsync<GradeLevelCount>(query)`.
+- **דוגמת תוצאת השליפה (ממופה ל-`GradeLevelCount`):**
+
+| `GradeLevel` | `StudentCount` |
+| :---: | :---: |
+| 10 | 2 |
+| 11 | 2 |
+| 12 | 2 |
 
 ### ב. חישוב סך נקודות זכות לתלמיד (`GetTotalCreditsForStudentAsync`) — ערך סקלרי בודד (`SUM`)
-- **היעד:** מספר שלם אחד (`int`), למשל `9` (5 נ"ז + 4 נ"ז).
+- **היעד:** מספר שלם אחד (`int`) המסכם את נקודות הזכות של כל הקורסים שאליהם התלמיד רשום.
 - **השלבים:** `FROM Enrollments e` ➡️ `INNER JOIN Courses c ON e.CourseId = c.Id` ➡️ `WHERE e.StudentId = ?` ➡️ `SELECT IFNULL(SUM(c.Credits), 0)`.
+- **דוגמה עבור `studentId = 1` (נועם אברהם):**
+
+*שורות הביניים אחרי ה-`JOIN` וה-`WHERE`:*
+| `e.StudentId` | `c.Title` | `c.Credits` |
+| :---: | :--- | :---: |
+| 1 | תכנות ב-C# ו-MAUI | 5 |
+| 1 | מבני נתונים ואלגוריתמים | 4 |
+
+*תוצאת השליפה הסקלרית הסופית (`ExecuteScalarAsync<int>`):*
+| `IFNULL(SUM(c.Credits), 0)` |
+| :---: |
+| **9** |
+
 - **איך מריצים ב-C#?** כשרוצים לקבל **ערך בודד אחד** (לא רשימה!), משתמשים ב-**`await _database!.ExecuteScalarAsync<int>(query, studentId)`**!
 
 ### ג. דפדוף (`Pagination`) באמצעות `OrderBy`, `Skip` ו-`Take`
@@ -190,15 +210,75 @@ public async Task<List<Student>> GetStudentsAsync(int skip = 0, int take = 20)
 }
 ```
 
+**דוגמת תוצאת שליפה עם 6 תלמידים וגודל עמוד `take = 3` (ממוין לפי `LastName`, `FirstName`):**
+
+*עמוד 1 — קריאה ל-`GetStudentsAsync(skip: 0, take: 3)`:*
+| `Id` | `FirstName` | `LastName` | `GradeLevel` |
+| :---: | :--- | :--- | :---: |
+| 1 | נועם | אברהם | 11 |
+| 5 | אורי | אלון | 10 |
+| 4 | תמר | גבאי | 12 |
+
+*עמוד 2 — קריאה ל-`GetStudentsAsync(skip: 3, take: 3)`:*
+| `Id` | `FirstName` | `LastName` | `GradeLevel` |
+| :---: | :--- | :--- | :---: |
+| 3 | יונתן | מזרחי | 12 |
+| 6 | רוני | פרץ | 10 |
+| 2 | מאיה | שלום | 11 |
+
 ---
 
-## 5. ✍️ משימתכם המעשית בשלב 4
-פתחו את `DatabaseService.cs` והשלימו את 5 המתודות הבאות:
-1. הוסיפו `.Skip(skip).Take(take)` לתוך `GetStudentsAsync`.
-2. ממשו את `GetCourseGradeSummariesAsync()` עם `QueryAsync<CourseGradeSummary>`.
-3. ממשו את `GetStudentTranscriptAsync(int studentId)` עם `QueryAsync<StudentTranscriptItem>`.
-4. ממשו את `GetStudentDistributionByGradeLevelAsync()` עם `QueryAsync<GradeLevelCount>`.
-5. ממשו את `GetTotalCreditsForStudentAsync(int studentId)` עם `ExecuteScalarAsync<int>`.
+## 5. ✍️ משימתכם המעשית בשלב 4 (כולל דוגמת פלט צפוי לכל משימה)
+
+פתחו את `DatabaseService.cs` והשלימו את 5 המתודות הבאות. מתחת לכל משימה מופיעה **דוגמה חלקית של העמודות והנתונים** שצריכים לחזור על בסיס נתוני הזריעה (`SeedSampleDataAsync`) כדי שתוכלו לוודא את שמות העמודות (`AS`) ואת הערכים:
+
+### משימה 1 — `GetStudentsAsync(int skip = 0, int take = 20)` (דפדוף `Skip`/`Take`)
+הוסיפו `.Skip(skip).Take(take)` לאחר ה-`OrderBy` וה-`ThenBy`.  
+**דוגמת תוצאת שליפה (`skip = 0, take = 2`):**
+
+| `Id` | `FirstName` | `LastName` | `Email` | `GradeLevel` |
+| :---: | :--- | :--- | :--- | :---: |
+| 1 | נועם | אברהם | `noam@students.org` | 11 |
+| 5 | אורי | אלון | `ori@students.org` | 10 |
+
+### משימה 2 — `GetCourseGradeSummariesAsync()` (`LEFT JOIN` + `GROUP BY` + אגרגציות)
+ממשו עם `QueryAsync<CourseGradeSummary>`. שימו לב שהכינויים (`AS`) חייבים להתאים בדיוק לשמות העמודות בטבלה למטה!  
+**דוגמת תוצאת שליפה (3 שורות מתוך 4 הקורסים, ממוין לפי `CourseTitle`):**
+
+| `CourseId` | `CourseTitle` | `TeacherName` | `StudentCount` | `AverageGrade` | `MaxGrade` | `MinGrade` |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| 3 | חדו"א לתלמידי מדעי המחשב | שרה לוי | 2 | 89.5 | 94.0 | 85.0 |
+| 2 | מבני נתונים ואלגוריתמים | ישראל ישראלי | 2 | 92.5 | 97.0 | 88.0 |
+| 1 | תכנות ב-C# ו-MAUI | ישראל ישראלי | 4 | 88.5 | 95.0 | 78.0 |
+
+### משימה 3 — `GetStudentTranscriptAsync(int studentId)` (`JOIN` מרובה-טבלאות + `WHERE`)
+ממשו עם `QueryAsync<StudentTranscriptItem>` והעבירו את `studentId` כפרמטר (`?`).  
+**דוגמת תוצאת שליפה עבור `studentId = 1` (נועם אברהם):**
+
+| `StudentId` | `StudentName` | `CourseTitle` | `Credits` | `TeacherName` | `Grade` | `IsPaid` |
+| :---: | :--- | :--- | :---: | :--- | :---: | :---: |
+| 1 | נועם אברהם | מבני נתונים ואלגוריתמים | 4 | ישראל ישראלי | 88 | true |
+| 1 | נועם אברהם | תכנות ב-C# ו-MAUI | 5 | ישראל ישראלי | 95 | true |
+
+### משימה 4 — `GetStudentDistributionByGradeLevelAsync()` (`GROUP BY` + `COUNT`)
+ממשו עם `QueryAsync<GradeLevelCount>`.  
+**דוגמת תוצאת שליפה (שורה לכל שכבה):**
+
+| `GradeLevel` | `StudentCount` |
+| :---: | :---: |
+| 10 | 2 |
+| 11 | 2 |
+| 12 | 2 |
+
+### משימה 5 — `GetTotalCreditsForStudentAsync(int studentId)` (`SUM` סקלרי)
+ממשו עם `ExecuteScalarAsync<int>` והחזירו `0` כאשר לתלמיד אין רישומים (`IFNULL`).  
+**דוגמת תוצאות שליפה לפי `studentId`:**
+
+| קלט (`studentId`) | שם התלמיד | ערך מוחזר (`int`) | פירוט |
+| :---: | :--- | :---: | :--- |
+| `1` | נועם אברהם | **9** | 5 נ"ז (C#) + 4 נ"ז (מבני נתונים) |
+| `5` | אורי אלון | **3** | 3 נ"ז (מכניקה קלאסית וחשמל) |
+| `999` | *(לא קיים / ללא רישומים)* | **0** | בזכות `IFNULL(SUM(...), 0)` |
 
 ### ✅ בדיקה עצמית בסיום שלב 4:
 - הסירו את כל ה-`Skip = "..."` שנותרו ב-`DatabaseServiceTests.cs` והריצו את הבדיקות (ראו [00b-How-To-Run-Tests.pdf](./00b-How-To-Run-Tests.pdf)).
